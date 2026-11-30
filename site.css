@@ -328,8 +328,6 @@ ul.plain{list-style:none}ul.plain li{position:relative;padding-left:18px;color:v
 .rl .rnote{font-size:16px;color:var(--mut);margin-top:16px}
 @media (max-width:599px){.rl{padding:18px 16px}.rl h3{font-size:18px}}
 /* 해설 끝 */
-/* 2026-11-30 세율표 정렬 — 표마다 첫 칸 폭이 달라 둘째 칸 시작점이 들쭉날쭉하던 것 · 표 묶음을 줄 단위로 짝지어 좌우 제목 높이 맞춤 */
-.rt{align-items:start;margin-top:32px}
 /* 세율표 시작 */
 #rates .rt .tbl{table-layout:fixed}
 #rates .rt .tbl tr>*:first-child{width:46%}
@@ -341,5 +339,20 @@ ul.plain{list-style:none}ul.plain li{position:relative;padding-left:18px;color:v
 #rates .rgrp{margin:48px 0 4px;padding-bottom:8px;border-bottom:2px solid currentColor;font-size:20px;scroll-margin-top:90px}
 #rates .grid2.rt + .grid2.rt{margin-top:28px}
 #rates .grid2.rt>div:empty{display:block}
+#rates .racq + .grid2.rt{margin-top:28px}
+.rt{align-items:start;margin-top:32px}
+#rates .racq .tbl tr.ag th{background:rgba(0,0,0,.045);font-weight:700;padding-top:10px;padding-bottom:10px}
+#rates .racq .tbl small{font-size:16px;opacity:.8}
+@media (max-width:960px){#rates .racq .tbl tr>*:first-child{width:auto}
+ #rates .racq .tbl,#rates .racq .tbl tbody{display:block}
+ #rates .racq .tbl thead{display:none}
+ #rates .racq .tbl tbody tr{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--line)}
+ #rates .racq .tbl tbody tr>th{grid-column:1/-1;border-bottom:0;padding-bottom:2px}
+ #rates .racq .tbl tbody td{border-bottom:0;padding-top:4px}
+ #rates .racq .tbl tbody td::before{content:attr(data-l);display:block;font-size:16px;opacity:.65}
+ #rates .racq .tbl tr.ag th{cursor:pointer}
+ #rates .racq .tbl tr.ag th::after{content:' ▸';opacity:.6}
+ #rates .racq .tbl tbody.open tr.ag th::after{content:' ▾'}
+ #rates .racq .tbl tbody:not(.open) tr:not(.ag){display:none}}
 @media (max-width:960px){#rates .grid2.rt>div:empty{display:none}}
 /* 세율표 끝 */
