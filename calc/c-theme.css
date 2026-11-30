@@ -1,0 +1,37 @@
+/* 홈페이지 C안(따뜻한 패밀리) 계산기 테마 — 2026-11-30 아빠 「모든 디자인 1번 양식으로 · 탭끼리 디자인 일치」
+   홈페이지_C테마/끼우기.js 가 calc/*.html 의 pubDesign 바로 뒤에 끼움 · 색 바꾸기 본체 = 홈페이지만들기.js 「C 톤 맞춤」(이건 탭 틀 맞춤 + JS가 나중에 그리는 색) · 공개 계산기(site/, taxcalc)는 안 바꿈 · 계산·문구 안 건드림(CSS·색만)
+   색 = 홈페이지 site.css 토큰(--bg #FBF7F1 · --bg2 #F3EBDF · --ink #241B14 · --pri2 #513528 · --acc #B09250 · --acc2 #8A6F38 · --line #E4D6C3) */
+:root,#pkRoot{--pd-bg:#FFFDF9;--pd-surface:#FFFFFF;--pd-surface2:#FBF7F1;--pd-ink:#241B14;--pd-ink2:#513528;--pd-ink3:#7A6656;--pd-line:#E4D6C3;--pd-line2:#D8C7B0;
+  --pd-acc:#513528;--pd-acc-soft:#F3EBDF;--pd-acc-hover:#3D271D;--pd-th-bg:#F3EBDF;--pd-th-fg:#513528;--pd-minus:#513528;--pd-r-card:14px;--pd-r-ctl:10px;
+  --paper:#FFFDF9;--card:#FFFFFF;--ink:#241B14;--ink2:#513528;--ink3:#7A6656;--rule:#E4D6C3;--band:#FBF7F1;
+  --ver:#513528;--verbg:#F3EBDF;--ok:#513528;--okbg:#F3EBDF;--blue:#513528;--bluebg:#F3EBDF;--ct-gold:#B09250;--ct-gold2:#8A6F38}
+html,body{background:#FFFDF9!important}
+body{color:#241B14;word-break:keep-all}
+/* 제목 줄 — 모든 탭 같은 모양 */
+.eyebrow{color:#7A6656!important;font-size:15px!important;letter-spacing:.5px}
+.eyebrow .ex,.eyebrow b,.eyebrow strong{color:#8A6F38!important}
+h1{color:#241B14!important;font-size:28px!important;line-height:1.35;margin-top:4px}
+h1+.lead,.ct-lead{color:#513528!important}
+details.why>summary{color:#8A6F38!important}
+/* 본문 너비 — 모든 탭 같은 기둥(옆 흐름표가 있는 탭은 그 옆) */
+@media (min-width:600px){
+  html[data-ct]:not([data-ct=stock]) body>.wrap,html[data-ct]:not([data-ct=stock]) body>#pkRoot.wrap{max-width:838px!important;margin-left:auto!important;margin-right:auto!important;padding:22px 18px 56px!important}
+}
+@media (max-width:599px){
+  html[data-ct]:not([data-ct=stock]) body>.wrap,html[data-ct]:not([data-ct=stock]) body>#pkRoot.wrap{max-width:none!important;padding:14px 12px 48px!important}
+}
+/* 카드·상자 */
+.card,.box,#pkRoot .pk-step,#pkRoot .pk-card,#pkRoot .pk-res,#pkRoot .pk-op,#pkRoot .pk-spx,.pk-coc,#wiz,.pkwiz{border-color:#E4D6C3!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(36,27,20,.05)!important}
+/* 단추 — 주 단추 = 갈색 하나, 고르는 칸 = 흰 바탕 + 선택 시 갈색 */
+.calc button,button[data-run],.xlb,#pkRoot .pk-go,#pkRoot .pk-xl,#pkRoot [data-pkwn],#pkRoot .sbz-btns button,.uxq-go,.sbz-read,.mcta,#qfxBtn{background:#513528!important;color:#FBF7F1!important;border:0!important;border-radius:10px!important}
+.calc button:hover,button[data-run]:hover,#pkRoot .pk-go:hover,.sbz-read:hover{background:#3D271D!important}
+button[aria-selected=true],button[aria-pressed=true],button.on,.on>button,button.sel,button.is-on{background:#513528!important;color:#FBF7F1!important;border-color:#513528!important}
+button:disabled{opacity:.55}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #B09250!important;outline-offset:1px}
+/* 표 머리 */
+th{background:#F3EBDF;color:#513528}
+/* 진행 점·흐름표 */
+#txMap{background:#FFFFFF!important;border-color:#E4D6C3!important;border-radius:14px!important}
+a{color:#8A6F38}
+#pubFoot{color:#7A6656!important;border-top:1px solid #E4D6C3}
+#pubFoot a{color:#8A6F38!important}
