@@ -65,8 +65,8 @@ document.getElementById('cbForm').addEventListener('submit',function(e){e.preven
  setTimeout(function(){list.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&!el.classList.contains('on')){el.classList.add('on');if(el.classList.contains('cu'))count(el);io.unobserve(el);}});},50);
  addEventListener('beforeprint',function(){list.forEach(function(el){el.classList.add('on');});});
  /* ② 패럴랙스 : 첫 화면 그림, 쪽 머리 그림, 대표 사진 = 글자보다 천천히 */
- var px=[];each('.hero .art,.phd .art,img[src*="ceo"]',function(el){el.classList.add('px');px.push([el,el.matches('img')?.08:.25]);});
- if(px.length){var busy=false;var run=function(){busy=false;px.forEach(function(a){var el=a[0],r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=(r.top+r.height/2-innerHeight/2);var y=el.matches('img')?-c*a[1]:Math.max(0,scrollY)*a[1];el.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)';});};
+ var px=[];each('.hero .art,.phd .art',function(el){el.classList.add('px');px.push([el,el.matches('img')?.08:.25]);});
+ if(px.length){var busy=false;var run=function(){busy=false;px.forEach(function(a){var el=a[0],r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=(r.top+r.height/2-innerHeight/2);var y=Math.max(0,scrollY)*a[1];el.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)';});};
   addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(run);}},{passive:true});run();}
  /* ⑦ PC 카드 3D 기울기 */
  if(matchMedia('(hover:hover) and (pointer:fine) and (min-width:961px)').matches){
@@ -76,3 +76,10 @@ document.getElementById('cbForm').addEventListener('submit',function(e){e.preven
  }
 })();
 /*==홈모션 끝==*/
+/*==사례띠 시작==*/
+(function(){var bs=document.querySelectorAll('.hcase .cu2');if(!bs.length)return;
+ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
+ Array.prototype.forEach.call(bs,function(b,i){var to=+b.getAttribute('data-to'),t0=null;b.style.display='inline-block';b.style.minWidth=b.getBoundingClientRect().width+'px';
+  setTimeout(function(){var st=function(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-p,3);b.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(st);else b.textContent=b.getAttribute('data-to');};requestAnimationFrame(st);},300+i*150);});
+})();
+/*==사례띠 끝==*/

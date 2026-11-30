@@ -201,7 +201,7 @@ footer .ph{background:rgba(255,255,255,.06);color:inherit;border-color:rgba(255,
 .proc ol>li:not(:last-child):before{content:'';position:absolute;z-index:1;top:30px;right:calc(-50% + 46px);border:13px solid transparent;border-left:20px solid var(--acc2);border-right:0}
 .proc .pc{flex:1;background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;padding:16px;display:flex;flex-direction:column}
 .proc .pph{align-self:flex-start;font-size:16px;font-weight:800;letter-spacing:0;padding:2px 12px;border-radius:999px;margin-bottom:8px}
-.pph.g1{background:#EDE4D6;color:#5A4632}.pph.g2{background:#F3E6C4;color:#6E5520}.pph.g3{background:#E3ECDD;color:#2F4A22}
+.pph.g1{background:#EDE4D6;color:#5A4632}.pph.g2{background:#F3E6C4;color:#6E5520}.pph.g3{background:#E4D6C3;color:#3B2A1E}
 .proc .pc>b{font-size:19px;color:var(--pri);margin-bottom:4px}.proc .pc>p{color:var(--ink2);font-size:16px;margin:0}
 .proc .pc ul{margin:8px 0 0;padding:0;list-style:none}.proc .pc ul li{display:block;position:relative;padding-left:14px;font-size:16px;color:var(--ink2);line-height:1.55;margin-bottom:4px}
 .proc .pc ul li:before,.proc .pc ul li:after{content:none}.proc .pc ul li:before{content:'·';position:absolute;left:2px;top:0;border:0;color:var(--acc2);font-weight:800}
@@ -232,7 +232,7 @@ footer .ph{background:rgba(255,255,255,.06);color:inherit;border-color:rgba(255,
 .fh{font-size:16px;text-align:center;margin-bottom:6px;color:var(--ink)}
 .fx{border:1.5px solid var(--acc);background:#fff;border-radius:10px;padding:9px 10px;text-align:center;font-size:16px;font-weight:700;color:var(--ink);line-height:1.45}
 .fx.dark{background:var(--pri);color:var(--onpri);border-color:var(--pri)}.fx.gold{background:var(--acc);color:#241B14;border-color:var(--acc)}
-.fx.good{background:#EEF5EA;border-color:#7FA36A;color:#2F4A22;font-weight:600}.fx.warn{background:#FBEDE6;border-color:#C98A6A;color:#6E3218}
+.fx.good{background:#FBF3E4;border-color:#B09250;color:#513528;font-weight:700}.fx.warn{background:#F2E9DF;border-color:#8A6A4F;border-style:dashed;color:#3B2A1E}
 .fx.sm{padding:7px 4px}
 .fr{display:flex;gap:8px}.fr>.fx{flex:1}
 .fa{display:flex;flex-direction:column;align-items:center;margin:4px 0;color:var(--acc2);font-size:16px}
@@ -406,3 +406,23 @@ ul.plain{list-style:none}ul.plain li{position:relative;padding-left:18px;color:v
 @media (prefers-reduced-motion:reduce){.mo *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;stroke-dashoffset:0!important}}
 @media print{.mo *{opacity:1!important;transform:none!important;animation:none!important}}
 /*==홈모션 끝==*/
+/*==사례띠 시작==*/
+.hero.hasc .art{display:none}
+.hero.hasc .in{grid-template-columns:1.05fr 1fr;gap:48px}
+.hcase{min-width:0}
+.hch{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hch p{margin:0;color:#E4D6C3;font-size:16px}
+.hcs{display:flex;flex-direction:column;gap:12px}
+.hc{display:grid;grid-template-columns:150px 1fr;grid-template-rows:auto auto auto;column-gap:16px;row-gap:6px;align-items:center;padding:16px 18px;border-radius:16px;background:rgba(251,247,241,.06);border:1px solid rgba(176,146,80,.55);color:#FBF7F1;text-decoration:none;transition:background .25s ease,border-color .25s ease}
+.hc:hover{background:rgba(176,146,80,.14);border-color:#B09250}
+.hn{grid-row:1/4;display:flex;flex-direction:column;align-items:flex-start}
+.hn>span{display:flex;align-items:baseline;gap:2px}
+.hn b{font-size:54px;line-height:1;color:#D9BE7E;font-weight:800;letter-spacing:-1px}
+.hn i{font-style:normal;font-size:24px;font-weight:800;color:#D9BE7E}
+.hn small{margin-top:6px;font-size:16px;color:#E4D6C3;letter-spacing:1px}
+.hc h3{margin:0;font-size:19px;line-height:1.4;color:#FBF7F1}
+.htg{display:flex;flex-wrap:wrap;gap:6px}
+.htg span{font-size:16px;padding:2px 9px;border-radius:999px;background:rgba(176,146,80,.18);color:#EBD9B0}
+.hgo{font-size:16px;font-weight:700;color:#D9BE7E}
+@media (max-width:960px){.hero.hasc .in{grid-template-columns:1fr;gap:28px}.hc{grid-template-columns:104px 1fr;padding:14px 14px}.hn b{font-size:40px}.hn i{font-size:20px}.hc h3{font-size:18px}.hc h3 br{display:none}}
+/*==사례띠 끝==*/
