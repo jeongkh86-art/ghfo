@@ -26,3 +26,27 @@ var first=true;
 document.getElementById('cbBtn').addEventListener('click',function(){cb.classList.toggle('open');if(first){first=false;say('안녕하세요. GH패밀리오피스센터 FAQ 도우미(모형)입니다. 궁금한 것을 적거나 아래를 눌러 보세요.','b');chips([FAQ[0],FAQ[6],FAQ[13]])}if(cb.classList.contains('open'))inp.focus()});
 document.getElementById('cbForm').addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(q){ask(q);inp.value=''}});
 })();
+/*==홈모션 시작==*/
+(function(){
+ if(!('IntersectionObserver' in window))return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var R=document.documentElement;R.classList.add('mo');
+ var GRID=/(^|\s)(persona|grid\d?|grid2|grid4|clinks|tl|steps|cards|pgrid)(\s|$)/;
+ var list=[];
+ document.querySelectorAll('main section:not(.hero)').forEach(function(sec){
+  var box=sec.querySelector(':scope>.in')||sec;
+  Array.prototype.forEach.call(box.children,function(el){
+   var kids=el.children;
+   if(kids.length>=3&&(GRID.test(el.className)||(kids[0].className||'').match(/card|clink|pc/))){
+    Array.prototype.forEach.call(kids,function(k,i){k.classList.add('rv');k.style.transitionDelay=Math.min(i%4,3)*80+'ms';list.push(k);});
+   }else{el.classList.add('rv');list.push(el);}
+  });
+ });
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+ list.forEach(function(el){io.observe(el);});
+ /* 주소에 #자리가 있거나 화면 위쪽 것은 바로 보이게 */
+ setTimeout(function(){list.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('on');});},50);
+ /* 안전장치 : 4초 뒤에도 못 본 것은 그대로 두되, 인쇄·찾기(Ctrl+F)로 갈 때 보이게 */
+ addEventListener('beforeprint',function(){list.forEach(function(el){el.classList.add('on');});});
+})();
+/*==홈모션 끝==*/
