@@ -435,6 +435,7 @@ ul.plain{list-style:none}ul.plain li{position:relative;padding-left:18px;color:v
 .nwnote{margin-top:20px;color:var(--ink2)}
 .nwnote a{color:var(--acc2);font-weight:700}
 @media (max-width:960px){.nwg{grid-template-columns:1fr}}
+.nwbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}.nwbox .nwnew{flex:none}@media (max-width:960px){.nwbox{grid-template-columns:1fr}}
 /*==지금플랜 끝==*/
 /*==사례띠 시작==*/
 .hero.hasc .art{display:none}
