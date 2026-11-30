@@ -457,3 +457,6 @@ ul.plain{list-style:none}ul.plain li{position:relative;padding-left:18px;color:v
 .hgo{font-size:16px;font-weight:700;color:#D9BE7E}
 @media (max-width:960px){.hero.hasc .in{grid-template-columns:1fr;gap:28px}.hc{grid-template-columns:104px 1fr;padding:14px 14px}.hn b{font-size:40px}.hn i{font-size:20px}.hc h3{font-size:18px}.hc h3 br{display:none}}
 /*==사례띠 끝==*/
+/*==신청서 시작==*/
+form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margin-left:4px}.cfw{display:grid;grid-template-columns:1fr 110px;gap:8px}form.cf .formMsg{display:none;margin-top:10px;font-weight:700}
+/*==신청서 끝==*/
