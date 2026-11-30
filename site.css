@@ -460,3 +460,25 @@ ul.plain{list-style:none}ul.plain li{position:relative;padding-left:18px;color:v
 /*==신청서 시작==*/
 form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margin-left:4px}.cfw{display:grid;grid-template-columns:1fr 110px;gap:8px}form.cf .formMsg{display:none;margin-top:10px;font-weight:700}
 /*==신청서 끝==*/
+/*==진행표 시작==*/
+.tt{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;display:grid;grid-template-columns:minmax(230px,1.6fr) repeat(12,1fr);row-gap:10px;align-items:center;position:relative}
+.tt-h{display:contents}.tt-h span{font-size:16px;font-weight:700;color:var(--ink2);text-align:center;border-bottom:1px solid var(--line);padding-bottom:6px}
+.tt-h .tt-l0{text-align:left;grid-column:1}
+.tt-l{grid-column:1;display:grid;grid-template-columns:34px 1fr;column-gap:8px;line-height:1.35}
+.tt-l i{grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+.tt-l b{font-size:16px;color:var(--pri)}.tt-l small{font-size:16px;color:var(--ink2)}
+
+.tt-g{grid-row:auto;height:100%;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),var(--line) calc(100%/6 - 1px) calc(100%/6));opacity:.6}
+.tt-g,.tt-b{grid-row:var(--r)}
+.tt-b{height:34px;border-radius:17px;background:var(--acc);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;min-width:34px}
+.tt-b em{font-style:normal;font-size:16px;font-weight:800;color:#fff;white-space:nowrap}
+.tt-b.dot{width:34px;justify-self:start}.tt-b.dot em,.tt-b.go em{position:absolute;left:40px;color:var(--pri)}
+.tt-b.soft{background:#CDB98A}.tt-b.soft em{color:#3A2A1E}
+.tt-b.main{background:linear-gradient(90deg,var(--pri) 66%,#8C6A55)}
+.tt-b.go{background:transparent;border:2px dashed var(--acc);justify-content:flex-start}.tt-b.go em{left:auto;position:static;padding-left:10px;color:var(--pri)}
+.tt-sum{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}.tt-sum b{font-size:19px;color:var(--pri)}.tt-sum span{color:var(--ink2);font-size:16px}
+.ttm{display:none}
+@media (max-width:600px){.tt{display:block;padding:16px 14px 6px}.tt:before{content:'';position:absolute;left:27px;top:30px;bottom:40px;border-left:2px dotted var(--acc)}.tt-h,.tt-g{display:none}
+ .tt-l{position:relative;z-index:1;grid-template-columns:28px 1fr;column-gap:10px}.tt-l b{font-size:16px}.tt-l small{font-size:16px}
+ .tt-b,.tt-b.dot,.tt-b.go{display:inline-flex;width:auto;height:28px;margin:4px 0 14px 38px;padding:0 12px;justify-content:flex-start;border-radius:14px}.tt-b em,.tt-b.dot em,.tt-b.go em{position:static;padding:0;font-size:16px;color:#fff}.tt-b.soft em{color:#3A2A1E}.tt-b.go em{color:var(--pri)}.tt-b.main{background:var(--pri)}}
+/*==진행표 끝==*/
