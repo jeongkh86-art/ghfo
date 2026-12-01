@@ -83,3 +83,46 @@ document.getElementById('cbForm').addEventListener('submit',function(e){e.preven
   setTimeout(function(){var st=function(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-p,3);b.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(st);else b.textContent=b.getAttribute('data-to');};requestAnimationFrame(st);},300+i*150);});
 })();
 /*==사례띠 끝==*/
+/*==업그레이드245 시작==*/
+/* 2026-12-01 방문 기록(공개 주소에서만 · 쪽 이름, 들어온 곳 도메인, 화면 폭 구간만 · IP, 쿠키 없음) + 세법 동향 구독, 해지 + 3분 진단 → 상담 신청 채우기
+   받는 곳 = 상담 신청과 같은 Apps Script(시트 「방문」「구독」「진단」) · 보내기 실패는 화면에 영향 없음 */
+(function(){
+var EP='https://script.google.com/macros/s/AKfycbwBZIbWqYeyFvDY0hA8GdZ4aX8tIeJFvhTWTtQeiOow6rFMSk5_s_nZgMrPgOjYpGWF/exec';
+var LIVE=location.protocol==='https:'&&location.hostname==='jeongkh86-art.github.io';
+function post(d){try{return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.ok?r.text():''}).then(function(t){return String(t||'').trim()},function(){return ''})}catch(e){return Promise.resolve('')}}
+window.GHFO_POST=post;
+/* 1) 쪽 보기 기록 */
+try{if(LIVE&&navigator.sendBeacon&&navigator.doNotTrack!=='1'){
+ var pg=(location.pathname.split('/').pop()||'index').replace(/\.html?$/,'')||'index',ref='',r=document.referrer;
+ if(r){try{var u=new URL(r);ref=u.hostname===location.hostname?'내부':u.protocol+'//'+u.hostname}catch(e){}}
+ var w=window.innerWidth,wb=w<=600?'~600':w<=960?'601~960':w<=1440?'961~1440':'1441~';
+ navigator.sendBeacon(EP,new Blob([JSON.stringify({t:'view',page:pg,ref:ref,w:wb})],{type:'text/plain;charset=utf-8'}));
+}}catch(e){}
+function msg(f){var m=f.querySelector('.formMsg');return function(t,ok){m.textContent='';m.style.display='block';m.style.color=ok?'#513528':'#8A2E1E';if(typeof t==='string')m.textContent=t;else m.appendChild(t)}}
+function tok(){var a=new Uint8Array(16),s='';(window.crypto||window.msCrypto).getRandomValues(a);for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);return s}
+var RE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+/* 2) 세법 동향 구독 */
+[].forEach.call(document.querySelectorAll('form.subf'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var say=msg(f),em=(f.elements.email.value||'').trim();
+ if(!RE.test(em))return say('이메일 주소를 확인해 주세요.');
+ if(!f.elements.agree.checked)return say('개인정보 수집·이용에 동의해 주세요.');
+ if(f.elements.hp.value)return say('구독 신청이 접수되었습니다.',1);
+ var t=tok(),b=f.querySelector('button[type=submit]');b.disabled=true;say('보내는 중입니다…',1);
+ post({t:'sub',email:em,agree:true,tok:t,page:location.pathname}).then(function(r){
+  if(r==='ok'){var d=document.createElement('span'),a=document.createElement('a');a.href='unsub.html?tok='+t;a.textContent='개인 해지 주소';a.style.cssText='color:#513528;font-weight:700';
+   d.appendChild(document.createTextNode('구독 신청이 접수되었습니다. 해지는 메일 아래 「구독 해지」 또는 '));d.appendChild(a);d.appendChild(document.createTextNode('에서 언제든 하실 수 있습니다.'));say(d,1);f.elements.email.value='';f.elements.agree.checked=false}
+  else say('지금은 신청을 받지 못했습니다. 잠시 후 다시 눌러 주세요.');b.disabled=false})})});
+/* 3) 구독 해지 쪽 */
+var uf=document.getElementById('unsubF');if(uf){var usay=msg(uf),tk=(location.search.match(/[?&]tok=([a-zA-Z0-9]{16,64})/)||[])[1];
+ function done(r){if(r==='ok')usay('구독을 해지하고 이메일 주소를 지웠습니다.',1);else if(r==='none')usay('구독 중인 주소를 찾지 못했습니다. 이미 해지되었을 수 있습니다.',1);else usay('지금은 해지하지 못했습니다. 잠시 후 다시 해 주세요. 대표 전화 070-7722-1305 로도 해지하실 수 있습니다.')}
+ if(tk){usay('해지하는 중입니다…',1);post({t:'unsub',tok:tk}).then(done)}
+ uf.addEventListener('submit',function(e){e.preventDefault();var em=(uf.elements.email.value||'').trim();if(!RE.test(em))return usay('이메일 주소를 확인해 주세요.');var b=uf.querySelector('button[type=submit]');b.disabled=true;usay('해지하는 중입니다…',1);post({t:'unsub',email:em}).then(function(r){done(r);b.disabled=false})})}
+/* 4) 3분 진단 → 상담 신청서 채우기(같은 탭 안에서만 · sessionStorage) */
+var cf=document.getElementById('cf');if(cf){try{var dg=JSON.parse(sessionStorage.getItem('ghfoDiag')||'null');if(dg){sessionStorage.removeItem('ghfoDiag');
+ var mm=cf.elements.memo;if(mm&&!mm.value)mm.value=String(dg.memo||'').slice(0,2900);
+ [].forEach.call(cf.querySelectorAll('input[name=area]'),function(c){if(c.value===dg.area)c.checked=true});
+ [].forEach.call(cf.querySelectorAll('input[name=situ]'),function(c){if(c.value==='법인 오너')c.checked=true});
+ var n=document.createElement('p');n.className='dgFill';n.textContent='3분 진단 답을 요청 내용에 채워 두었습니다. 고치셔도 됩니다.';cf.insertBefore(n,cf.firstChild)}}catch(e){}}
+/* 5) 첫 화면 청사진에서 고른 길 → 3분 진단 단추 */
+var go=document.getElementById('dgMain');if(go)document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.bp-choice');if(!c)return;var k=c.dataset.k;go.href='diag.html?b='+encodeURIComponent(k);go.textContent=k+' 길로 3분 진단 시작 →'});
+})();
+/*==업그레이드245 끝==*/
