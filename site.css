@@ -502,3 +502,5 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 #rates .rrow.rwide{grid-template-columns:1fr;gap:14px}
 @media (max-width:960px){#rates .rrow{grid-template-columns:1fr;gap:12px;padding:22px 0}#rates.rtab-on .rchips{top:64px}}
 /* 세율탭 끝 */
+/* 모바일 글씨 줄이기 2026-12-01 아빠 「모바일은 PC보다 글씨가 좀 더 작아도」 — 폴드7(960px 이하)에서 화면 전체를 88%로 */
+@media (max-width:960px){body{zoom:.88}}
