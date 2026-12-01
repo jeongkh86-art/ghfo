@@ -190,7 +190,7 @@ Object.keys(PLAN).forEach((k)=>{
   b.onclick=()=>pick(k); b.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(k); } };
   choices.appendChild(b);
 });
-function rel(el){ const s=box.getBoundingClientRect(), r=el.getBoundingClientRect(); return { x:r.left-s.left, y:r.top-s.top, w:r.width, h:r.height }; }
+function rel(el){ /* 폴드7 글씨 88%(body zoom) — 화면 좌표를 줌 안 좌표로 */ const z=box.getBoundingClientRect().width/box.offsetWidth||1, s=box.getBoundingClientRect(), r=el.getBoundingClientRect(); return { x:(r.left-s.left)/z, y:(r.top-s.top)/z, w:r.width/z, h:r.height/z }; }
 function curve(a,b){ const my=(a.y+b.y)/2; return `M${a.x},${a.y} C${a.x},${my} ${b.x},${my} ${b.x},${b.y}`; }
 const R=10;
 function elbow(pts){
