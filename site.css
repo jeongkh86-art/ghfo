@@ -504,6 +504,88 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 /* 세율탭 끝 */
 /* 모바일 글씨 줄이기 2026-12-01 아빠 「모바일은 PC보다 글씨가 좀 더 작아도」 — 폴드7(960px 이하)에서 화면 전체를 88%로 */
 @media (max-width:960px){body{zoom:.88}}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 해설목록 시작 */
+#trend .rfind{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+#trend .rfind input{flex:1 1 260px;min-width:0;font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+#trend .rfind input:focus{outline:0;border-color:var(--acc)}
+#trend .rfind span{font-size:16px;color:var(--mut)}
+#trend .rlist{gap:0;border-top:2px solid var(--pri)}
+#trend .rl{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:transparent}
+#trend .rl[hidden]{display:none}
+#trend .rl details{margin:0;border:0;padding:0}
+#trend .rl summary{display:flex;align-items:center;gap:12px;padding:16px 6px;cursor:pointer;list-style:none}
+#trend .rl summary:hover h3{color:var(--acc2)}
+#trend .rl summary h3{flex:1;font-size:18px;line-height:1.5;margin:0;color:var(--pri)}
+#trend .rl summary .ar{flex:none;color:var(--mut);font-size:16px}
+#trend .rl details[open]>summary h3{color:var(--acc2)}
+#trend .rl .rb{padding:0 6px 22px}
+#trend .rl .rwho{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;padding:8px 12px;background:var(--bg2);border-radius:8px;font-size:16px;color:var(--ink2)}
+#trend .rl .rwho b{color:var(--mut);font-weight:600;margin-right:6px}
+#trend .rnone{color:var(--mut);padding:18px 6px}
+@media (max-width:599px){#trend .rl summary{padding:14px 2px}#trend .rl summary h3{font-size:17px}#trend .rl .rb{padding:0 2px 18px}}
+/* 해설목록 끝 */
+/* 갈래묶기 시작 */
+#topics .tgchips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
+#topics .tgchips a{display:inline-flex;gap:6px;align-items:center;font-size:16px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--pri);text-decoration:none}
+#topics .tgchips a span{color:var(--acc2);font-weight:700}
+#topics .tgchips a:hover{border-color:var(--acc)}
+#topics .tglist{border-top:2px solid var(--pri)}
+#topics .tg{border-bottom:1px solid var(--line);background:transparent}
+#topics .tg>summary{display:flex;align-items:flex-start;gap:14px;padding:18px 6px;cursor:pointer;list-style:none}
+#topics .tg>summary::-webkit-details-marker{display:none}
+#topics .tgno{flex:none;font-size:18px;font-weight:700;color:var(--acc2);min-width:2em;line-height:1.5}
+#topics .tgtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#topics .tgtx b{font-size:19px;color:var(--pri);line-height:1.45}
+#topics .tgfl{font-size:16px;color:var(--ink2);line-height:1.6}
+#topics .tgct{font-size:16px;color:var(--mut)}
+#topics .tg>summary .ar{flex:none;color:var(--mut);font-size:16px;line-height:1.8;transition:transform .2s}
+#topics .tg[open]>summary .ar{transform:rotate(180deg)}
+#topics .tg[open]>summary b{color:var(--acc2)}
+#topics .tgb{padding:0 6px 26px}
+#topics .tgh{font-size:18px;color:var(--pri);margin:18px 0 10px;padding-left:10px;border-left:4px solid var(--acc)}
+#topics .tgh small{font-size:16px;color:var(--mut);font-weight:400;margin-left:8px}
+#topics .tgnone{color:var(--mut)}
+#topics .rlist{display:grid;gap:0;border-top:1px solid var(--line)}
+#topics .rl{background:#fff;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0}
+#topics .rl details{margin:0;border:0;padding:0}
+#topics .rl summary{display:flex;align-items:center;gap:12px;padding:14px 10px;cursor:pointer;list-style:none}
+#topics .rl summary::-webkit-details-marker{display:none}
+#topics .rl summary .gt{flex:1;font-size:17px;line-height:1.5;margin:0;color:var(--pri)}
+#topics .rl summary .ar{flex:none;color:var(--mut);font-size:16px}
+#topics .rl details[open]>summary .gt{color:var(--acc2)}
+#topics .rl .rb{padding:0 10px 20px}
+#topics .rl .rwho{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;padding:8px 12px;background:var(--bg2);border-radius:8px;font-size:16px;color:var(--ink2)}
+#topics .rl .rwho b{color:var(--mut);font-weight:600;margin-right:6px}
+#topics .tgc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+#topics .tgc .q{font-weight:700;color:var(--pri);margin:0 0 8px;line-height:1.55}
+#topics .tgc p{color:var(--ink2);line-height:1.7;margin:6px 0 0}
+#topics .tgc p b{color:var(--acc2);margin-right:8px}
+#topics .tgc .rec{background:var(--bg);border-left:4px solid var(--acc);padding:8px 12px;border-radius:8px}
+#topics .tgcs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+#topics .tgcs li{font-size:16px;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#topics .rr{font-size:16px;font-weight:600;color:var(--acc2);border:1px solid var(--acc);border-radius:999px;padding:1px 9px}
+#topics .tgl{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+#topics .tgl li{padding:12px 10px;border-bottom:1px solid var(--line)}
+#topics .tgm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:16px;color:var(--mut)}
+#topics .tgl .n{font-size:16px;font-weight:700;color:var(--pri);margin:6px 0 2px;word-break:break-all}
+#topics .tgl .t{color:var(--ink2);line-height:1.65;margin:0 0 4px}
+#topics .tgl a{font-size:16px;color:var(--acc2);font-weight:600}
+#topics .rnote{font-size:16px;color:var(--mut);margin-top:16px}
+@media (max-width:599px){#topics .tg>summary{gap:10px;padding:16px 2px}#topics .tgtx b{font-size:18px}#topics .tgb{padding:0 0 20px}#topics .rl summary{padding:12px 4px}#topics .rl .rb{padding:0 4px 18px}#topics .tgl li{padding:12px 4px}}
+/* 갈래묶기 끝 */
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 /*==업그레이드245 시작==*/
 /* 구독, 해지, 3분 진단(2026-12-01) — 글자 16px 이상 */
 .hpf{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
@@ -613,72 +695,10 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 
 #dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
 #dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
-/* 해설목록 시작 */
-#trend .rfind{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
-#trend .rfind input{flex:1 1 260px;min-width:0;font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-#trend .rfind input:focus{outline:0;border-color:var(--acc)}
-#trend .rfind span{font-size:16px;color:var(--mut)}
-#trend .rlist{gap:0;border-top:2px solid var(--pri)}
-#trend .rl{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:transparent}
-#trend .rl[hidden]{display:none}
-#trend .rl details{margin:0;border:0;padding:0}
-#trend .rl summary{display:flex;align-items:center;gap:12px;padding:16px 6px;cursor:pointer;list-style:none}
-#trend .rl summary:hover h3{color:var(--acc2)}
-#trend .rl summary h3{flex:1;font-size:18px;line-height:1.5;margin:0;color:var(--pri)}
-#trend .rl summary .ar{flex:none;color:var(--mut);font-size:16px}
-#trend .rl details[open]>summary h3{color:var(--acc2)}
-#trend .rl .rb{padding:0 6px 22px}
-#trend .rl .rwho{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;padding:8px 12px;background:var(--bg2);border-radius:8px;font-size:16px;color:var(--ink2)}
-#trend .rl .rwho b{color:var(--mut);font-weight:600;margin-right:6px}
-#trend .rnone{color:var(--mut);padding:18px 6px}
-@media (max-width:599px){#trend .rl summary{padding:14px 2px}#trend .rl summary h3{font-size:17px}#trend .rl .rb{padding:0 2px 18px}}
-/* 해설목록 끝 */
-/* 갈래묶기 시작 */
-#topics .tgchips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
-#topics .tgchips a{display:inline-flex;gap:6px;align-items:center;font-size:16px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--pri);text-decoration:none}
-#topics .tgchips a span{color:var(--acc2);font-weight:700}
-#topics .tgchips a:hover{border-color:var(--acc)}
-#topics .tglist{border-top:2px solid var(--pri)}
-#topics .tg{border-bottom:1px solid var(--line);background:transparent}
-#topics .tg>summary{display:flex;align-items:flex-start;gap:14px;padding:18px 6px;cursor:pointer;list-style:none}
-#topics .tg>summary::-webkit-details-marker{display:none}
-#topics .tgno{flex:none;font-size:18px;font-weight:700;color:var(--acc2);min-width:2em;line-height:1.5}
-#topics .tgtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-#topics .tgtx b{font-size:19px;color:var(--pri);line-height:1.45}
-#topics .tgfl{font-size:16px;color:var(--ink2);line-height:1.6}
-#topics .tgct{font-size:16px;color:var(--mut)}
-#topics .tg>summary .ar{flex:none;color:var(--mut);font-size:16px;line-height:1.8;transition:transform .2s}
-#topics .tg[open]>summary .ar{transform:rotate(180deg)}
-#topics .tg[open]>summary b{color:var(--acc2)}
-#topics .tgb{padding:0 6px 26px}
-#topics .tgh{font-size:18px;color:var(--pri);margin:18px 0 10px;padding-left:10px;border-left:4px solid var(--acc)}
-#topics .tgh small{font-size:16px;color:var(--mut);font-weight:400;margin-left:8px}
-#topics .tgnone{color:var(--mut)}
-#topics .rlist{display:grid;gap:0;border-top:1px solid var(--line)}
-#topics .rl{background:#fff;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0}
-#topics .rl details{margin:0;border:0;padding:0}
-#topics .rl summary{display:flex;align-items:center;gap:12px;padding:14px 10px;cursor:pointer;list-style:none}
-#topics .rl summary::-webkit-details-marker{display:none}
-#topics .rl summary .gt{flex:1;font-size:17px;line-height:1.5;margin:0;color:var(--pri)}
-#topics .rl summary .ar{flex:none;color:var(--mut);font-size:16px}
-#topics .rl details[open]>summary .gt{color:var(--acc2)}
-#topics .rl .rb{padding:0 10px 20px}
-#topics .rl .rwho{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;padding:8px 12px;background:var(--bg2);border-radius:8px;font-size:16px;color:var(--ink2)}
-#topics .rl .rwho b{color:var(--mut);font-weight:600;margin-right:6px}
-#topics .tgc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
-#topics .tgc .q{font-weight:700;color:var(--pri);margin:0 0 8px;line-height:1.55}
-#topics .tgc p{color:var(--ink2);line-height:1.7;margin:6px 0 0}
-#topics .tgc p b{color:var(--acc2);margin-right:8px}
-#topics .tgc .rec{background:var(--bg);border-left:4px solid var(--acc);padding:8px 12px;border-radius:8px}
-#topics .tgcs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}
-#topics .tgcs li{font-size:16px;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#topics .rr{font-size:16px;font-weight:600;color:var(--acc2);border:1px solid var(--acc);border-radius:999px;padding:1px 9px}
-#topics .tgl{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
-#topics .tgl li{padding:12px 10px;border-bottom:1px solid var(--line)}
-#topics .tgm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:16px;color:var(--mut)}
-#topics .tgl .n{font-size:16px;font-weight:700;color:var(--pri);margin:6px 0 2px;word-break:break-all}
-#topics .tgl .t{color:var(--ink2);line-height:1.65;margin:0 0 4px}
-#topics .tgl a{font-size:16px;color:var(--acc2);font-weight:600}
-#topics .rnote{font-size:16px;color:var(--mut);margin-top:16px}
-@media (max-width:599px){#topics .tg>summary{gap:10px;padding:16px 2px}#topics .tgtx b{font-size:18px}#topics .tgb{padding:0 0 20px}#topics .rl summary{padding:12px 4px}#topics .rl .rb{padding:0 4px 18px}#topics .tgl li{padding:12px 4px}}
-/* 갈래묶기 끝 */
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
