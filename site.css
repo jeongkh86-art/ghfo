@@ -565,5 +565,68 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 @media(max-width:700px){#dg .dgPick,#dg .dgOpts{grid-template-columns:1fr}#dg .dgRow{grid-template-columns:1fr}#dg .dgRow .v{text-align:left;white-space:normal}#dg .dgAct .btn{flex:1 1 100%;text-align:center}}
 @media print{.util,header,footer,.cbBtn,.cb,.phd,.skip,#dg .dgAct,#dg .dgMail,.noPrint{display:none!important}
  body{background:#fff!important;zoom:1!important}section{padding:0!important}#dg .card{box-shadow:none!important;break-inside:avoid}
- #dg .dgHelp{display:block}#dg .dgHelp>*{display:block}#dg .dgRes::before{content:'GH패밀리오피스센터 · 우리 회사 3분 진단';display:block;font-weight:700;font-size:16px;margin:0 0 10px;color:#513528}}
+ #dg .dgHelp{display:block}#dg .dgHelp>*{display:block}#dg .dgRes::before{content:'GH패밀리오피스센터 · 상속세 3분 진단';display:block;font-weight:700;font-size:16px;margin:0 0 10px;color:#513528}}
+/* 상속세 3분 진단(2026-12-02) — 억원 칸, 결과 표, 5년 막대, 증여 가로 막대 · 글자 16px 이상 */
+#dg .dgOpts3{grid-template-columns:repeat(3,1fr)}
+#dg .dgNums{display:grid;gap:14px;margin-bottom:6px}
+#dg .dgNum label{display:block;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:6px}
+#dg .dgIn{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+#dg .dgIn:focus-within{border-color:var(--acc)}
+#dg .dgIn input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;padding:14px 16px;background:transparent;color:var(--ink);text-align:right}
+#dg .dgIn span{padding:0 16px 0 4px;font-size:17px;font-weight:700;color:var(--ink2)}
+#dg .dgWe{font-size:16px;color:var(--mut);margin-top:4px;min-height:1.4em;text-align:right}
+#dg .dgTip{font-size:16px;color:var(--mut);margin:6px 0 12px}
+#dg .dgNext{width:100%;font-family:inherit;font-size:17px;cursor:pointer;border:0}
+#dg .dgRt b{display:block;font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:600;font-size:clamp(30px,5vw,44px);color:var(--ink2);margin-top:6px}
+#dg .dgSub{margin:0 0 0 14px;border-left:3px solid var(--line);padding-left:12px}
+#dg .dgSub .dgRow{padding:10px 0}
+#dg .dgSub .dgRow .k{font-weight:600;font-size:16px}
+#dg .dgSub .dgRow .v{font-size:clamp(17px,2.2vw,20px)}
+#dg .dgFloor{margin:6px 0 10px;padding:12px 16px;border-radius:12px;background:#F3EBDF;color:var(--ink2);font-size:16px;font-weight:700;line-height:1.55}
+#dg .dgRow.big{border-top:2px solid var(--ink2)}
+#dg .dgRow.big .k{font-size:19px}
+#dg .dgRow.big .v{font-size:clamp(24px,3.2vw,32px);color:var(--ink)}
+#dg .dgFive h3,#dg .dgGift h3{font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:500;font-size:clamp(20px,2.6vw,26px);margin:6px 0 6px;line-height:1.4}
+#dg .dgCap{font-size:16px;color:var(--mut);margin:0 0 14px;line-height:1.55}
+#dg .dgT{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+#dg .dgT th,#dg .dgT td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+#dg .dgT thead th{color:var(--mut);font-weight:700}
+#dg .dgT tbody th{text-align:left;color:var(--ink2)}
+#dg .dgT td small{display:block;font-size:16px;color:var(--mut)}
+#dg .dgLeg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px;color:var(--ink2);margin:0 0 12px}
+/* 꺾은선(2026-12-02 아빠 「꺾은선 그래프」 · 색 = site.css 갈색, 골드, 크림만) */
+#dg .dgCh{width:100%;margin:4px 0 12px;min-height:40px}
+#dg .dgSvg{display:block;width:100%;height:auto;overflow:visible}
+#dg .dgSvg text{font-family:inherit}
+#dg .dgLeg svg{vertical-align:middle;margin-right:6px}
+#dg .dgGt td,#dg .dgGt th{white-space:normal;vertical-align:top;line-height:1.4}
+#dg .dgGt td em{display:block;font-style:normal;font-weight:700;font-size:16px}
+#dg .dgGt td em.dn{color:var(--acc2)}
+#dg .dgGt td em.upx{color:#8A2E1E}
+#dg .dgShort{font-size:16px;font-weight:700;color:#8A2E1E}
+@media(max-width:700px){#dg .dgOpts3{grid-template-columns:repeat(3,1fr)}#dg .dgSub{margin-left:4px}#dg .dgT th,#dg .dgT td{padding:8px 3px}#dg .dgGt th:first-child{width:3.2em}}
+@media print{#dg .dgHead,#dg .dgGift,#dg .dgEtc{break-inside:auto!important}#dg .dgRow,#dg .dgCh,#dg .dgGt tr{break-inside:avoid}#dg .dgSvg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 증여 그래프 3번 시안(2026-12-02 아빠 고름) — 위 총 세금 / 점선 / 아래 「그래서 얼마나 줄어드나」 */
+#dg .dgHr{border:0;border-top:1px dashed var(--line);margin:18px 0 0}
+#dg .dgGift .dgH4{font-size:18px;margin:16px 0 4px;color:#513528}
 /*==업그레이드245 끝==*/
+/* 해설목록 시작 */
+#trend .rfind{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+#trend .rfind input{flex:1 1 260px;min-width:0;font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+#trend .rfind input:focus{outline:0;border-color:var(--acc)}
+#trend .rfind span{font-size:16px;color:var(--mut)}
+#trend .rlist{gap:0;border-top:2px solid var(--pri)}
+#trend .rl{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:transparent}
+#trend .rl[hidden]{display:none}
+#trend .rl details{margin:0;border:0;padding:0}
+#trend .rl summary{display:flex;align-items:center;gap:12px;padding:16px 6px;cursor:pointer;list-style:none}
+#trend .rl summary:hover h3{color:var(--acc2)}
+#trend .rl summary h3{flex:1;font-size:18px;line-height:1.5;margin:0;color:var(--pri)}
+#trend .rl summary .ar{flex:none;color:var(--mut);font-size:16px}
+#trend .rl details[open]>summary h3{color:var(--acc2)}
+#trend .rl .rb{padding:0 6px 22px}
+#trend .rl .rwho{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;padding:8px 12px;background:var(--bg2);border-radius:8px;font-size:16px;color:var(--ink2)}
+#trend .rl .rwho b{color:var(--mut);font-weight:600;margin-right:6px}
+#trend .rnone{color:var(--mut);padding:18px 6px}
+@media (max-width:599px){#trend .rl summary{padding:14px 2px}#trend .rl summary h3{font-size:17px}#trend .rl .rb{padding:0 2px 18px}}
+/* 해설목록 끝 */

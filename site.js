@@ -84,7 +84,7 @@ document.getElementById('cbForm').addEventListener('submit',function(e){e.preven
 })();
 /*==사례띠 끝==*/
 /*==업그레이드245 시작==*/
-/* 2026-12-01 방문 기록(공개 주소에서만 · 쪽 이름, 들어온 곳 도메인, 화면 폭 구간만 · IP, 쿠키 없음) + 세법 동향 구독, 해지 + 3분 진단 → 상담 신청 채우기
+/* 2026-12-01 방문 기록(공개 주소에서만 · 쪽 이름, 들어온 곳 도메인, 화면 폭 구간만 · IP, 쿠키 없음) + 세법 동향 구독, 해지 + 상속세 3분 진단 → 상담 신청 채우기(2026-12-02 · 비상장법인 아니면 「법인 오너」 안 켬, 「상속 앞둔 가족」 켬)
    받는 곳 = 상담 신청과 같은 Apps Script(시트 「방문」「구독」「진단」) · 보내기 실패는 화면에 영향 없음 */
 (function(){
 var EP='https://script.google.com/macros/s/AKfycbwBZIbWqYeyFvDY0hA8GdZ4aX8tIeJFvhTWTtQeiOow6rFMSk5_s_nZgMrPgOjYpGWF/exec';
@@ -120,9 +120,8 @@ var uf=document.getElementById('unsubF');if(uf){var usay=msg(uf),tk=(location.se
 var cf=document.getElementById('cf');if(cf){try{var dg=JSON.parse(sessionStorage.getItem('ghfoDiag')||'null');if(dg){sessionStorage.removeItem('ghfoDiag');
  var mm=cf.elements.memo;if(mm&&!mm.value)mm.value=String(dg.memo||'').slice(0,2900);
  [].forEach.call(cf.querySelectorAll('input[name=area]'),function(c){if(c.value===dg.area)c.checked=true});
- [].forEach.call(cf.querySelectorAll('input[name=situ]'),function(c){if(c.value==='법인 오너')c.checked=true});
+ [].forEach.call(cf.querySelectorAll('input[name=situ]'),function(c){if((c.value==='법인 오너'&&dg.owner!==false)||c.value==='상속 앞둔 가족')c.checked=true});
  var n=document.createElement('p');n.className='dgFill';n.textContent='3분 진단 답을 요청 내용에 채워 두었습니다. 고치셔도 됩니다.';cf.insertBefore(n,cf.firstChild)}}catch(e){}}
-/* 5) 첫 화면 청사진에서 고른 길 → 3분 진단 단추 */
-var go=document.getElementById('dgMain');if(go)document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.bp-choice');if(!c)return;var k=c.dataset.k;go.href='diag.html?b='+encodeURIComponent(k);go.textContent=k+' 길로 3분 진단 시작 →'});
+/* 5) 2026-12-02 상속세 3분 진단으로 바꿈 — 청사진 고른 길로 단추 글자 바꾸던 것 뺌(진단이 갈래 없이 하나) */
 })();
 /*==업그레이드245 끝==*/
