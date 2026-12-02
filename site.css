@@ -709,13 +709,21 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 /*==인트로 시작==*/
 .ghi{display:none}
 .ghi-on body{overflow:hidden}
-.ghi-on .ghi{display:block;position:fixed;inset:0;z-index:2147483000;background:#0B0B0B;opacity:1;transition:opacity .85s ease}
-.ghi.out{opacity:0;pointer-events:none}
+.ghi-on .ghi{display:block;position:fixed;inset:0;z-index:2147483000;background:#0B0B0B;transform:translateY(0);transition:transform .85s cubic-bezier(.7,0,.25,1);touch-action:none;will-change:transform}
+.ghi.drag{transition:none}
+.ghi.out{transform:translateY(-100%)!important;pointer-events:none}
 .ghi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0B0B0B}
 .ghi button{position:absolute;font:inherit;font-size:14px;letter-spacing:.06em;color:rgba(255,255,255,.88);background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:9px 16px;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .ghi button:hover,.ghi button:focus-visible{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.7);outline:none}
 .ghi-skip{top:max(18px,env(safe-area-inset-top));right:18px}
 .ghi-snd{bottom:max(18px,env(safe-area-inset-bottom));right:18px}
 .ghi-cr{position:absolute;left:18px;bottom:max(24px,env(safe-area-inset-bottom));right:150px;font-size:11px;line-height:1.4;color:rgba(255,255,255,.42);letter-spacing:.02em}
+.ghi .ghi-up{left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 66px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 12px;font-size:14px;color:rgba(255,255,255,.8);opacity:.85;transition:opacity .4s}
+.ghi .ghi-up:hover,.ghi .ghi-up:focus-visible{background:none;opacity:1}
+.ghi-ar{width:14px;height:14px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:ghiAr 1.6s ease-in-out infinite}
+.ghi-up.t .ghi-ar{transform:rotate(-135deg);animation-name:ghiArU}
+@keyframes ghiAr{0%,100%{translate:0 -3px;opacity:.5}50%{translate:0 4px;opacity:1}}
+@keyframes ghiArU{0%,100%{translate:0 3px;opacity:.5}50%{translate:0 -4px;opacity:1}}
+.ghi.fin .ghi-up{opacity:1;color:#E9D9AE}
 @media (prefers-reduced-motion: reduce){.ghi{display:none!important}}
 /*==인트로 끝==*/
