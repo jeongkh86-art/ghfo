@@ -507,26 +507,6 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 
 #dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
 #dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
-/* 해설목록 시작 */
-#trend .rfind{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
-#trend .rfind input{flex:1 1 260px;min-width:0;font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-#trend .rfind input:focus{outline:0;border-color:var(--acc)}
-#trend .rfind span{font-size:16px;color:var(--mut)}
-#trend .rlist{gap:0;border-top:2px solid var(--pri)}
-#trend .rl{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:transparent}
-#trend .rl[hidden]{display:none}
-#trend .rl details{margin:0;border:0;padding:0}
-#trend .rl summary{display:flex;align-items:center;gap:12px;padding:16px 6px;cursor:pointer;list-style:none}
-#trend .rl summary:hover h3{color:var(--acc2)}
-#trend .rl summary h3{flex:1;font-size:18px;line-height:1.5;margin:0;color:var(--pri)}
-#trend .rl summary .ar{flex:none;color:var(--mut);font-size:16px}
-#trend .rl details[open]>summary h3{color:var(--acc2)}
-#trend .rl .rb{padding:0 6px 22px}
-#trend .rl .rwho{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;padding:8px 12px;background:var(--bg2);border-radius:8px;font-size:16px;color:var(--ink2)}
-#trend .rl .rwho b{color:var(--mut);font-weight:600;margin-right:6px}
-#trend .rnone{color:var(--mut);padding:18px 6px}
-@media (max-width:599px){#trend .rl summary{padding:14px 2px}#trend .rl summary h3{font-size:17px}#trend .rl .rb{padding:0 2px 18px}}
-/* 해설목록 끝 */
 /* 갈래묶기 시작 */
 #topics .tgchips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
 #topics .tgchips a{display:inline-flex;gap:6px;align-items:center;font-size:16px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--pri);text-decoration:none}
@@ -727,3 +707,23 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 .ghi.fin .ghi-up{opacity:1;color:#E9D9AE}
 @media (prefers-reduced-motion: reduce){.ghi{display:none!important}}
 /*==인트로 끝==*/
+/* 해설목록 시작 */
+#trend .rfind{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+#trend .rfind input{flex:1 1 260px;min-width:0;font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+#trend .rfind input:focus{outline:0;border-color:var(--acc)}
+#trend .rfind span{font-size:16px;color:var(--mut)}
+#trend .rlist{gap:0;border-top:2px solid var(--pri)}
+#trend .rl{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:transparent}
+#trend .rl[hidden]{display:none}
+#trend .rl details{margin:0;border:0;padding:0}
+#trend .rl summary{display:flex;align-items:center;gap:12px;padding:16px 6px;cursor:pointer;list-style:none}
+#trend .rl summary:hover h3{color:var(--acc2)}
+#trend .rl summary h3{flex:1;font-size:18px;line-height:1.5;margin:0;color:var(--pri)}
+#trend .rl summary .ar{flex:none;color:var(--mut);font-size:16px}
+#trend .rl details[open]>summary h3{color:var(--acc2)}
+#trend .rl .rb{padding:0 6px 22px}
+#trend .rl .rwho{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;padding:8px 12px;background:var(--bg2);border-radius:8px;font-size:16px;color:var(--ink2)}
+#trend .rl .rwho b{color:var(--mut);font-weight:600;margin-right:6px}
+#trend .rnone{color:var(--mut);padding:18px 6px}
+@media (max-width:599px){#trend .rl summary{padding:14px 2px}#trend .rl summary h3{font-size:17px}#trend .rl .rb{padding:0 2px 18px}}
+/* 해설목록 끝 */
