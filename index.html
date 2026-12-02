@@ -13,11 +13,11 @@ if(on)R.classList.add('ghi-on');
 window.__introWait=function(f){if(R.classList.contains('ghi-on'))q.push(f);else f();};
 window.__introDone=function(){R.classList.remove('ghi-on');var a=q;q=[];a.forEach(function(f){try{f();}catch(e){}});};})();</script>
 <div class="ghi" id="ghIntro" role="dialog" aria-label="소개 영상"><video id="ghiV" muted playsinline preload="auto" aria-hidden="true"></video><audio id="ghiA" preload="none"></audio>
-<button type="button" class="ghi-skip" id="ghiSkip">건너뛰기 ›</button><button type="button" class="ghi-snd" id="ghiSnd" aria-pressed="false">♪ 소리 켜기</button><div class="ghi-cr"></div>
+<button type="button" class="ghi-skip" id="ghiSkip">건너뛰기 ›</button><button type="button" class="ghi-snd" id="ghiSnd" aria-pressed="false">♪ 소리 켜기</button><div class="ghi-cr">음악 「Meditation Impromptu 01」 Kevin MacLeod (incompetech.com) · CC BY 4.0</div>
 <button type="button" class="ghi-up" id="ghiUp"><span class="ghi-ar" aria-hidden="true"></span><span id="ghiUpT">스크롤하여 보기</span></button></div>
 <script>(function(){var R=document.documentElement,box=document.getElementById('ghIntro');if(!R.classList.contains('ghi-on')){if(box)box.parentNode.removeChild(box);return;}
 var v=document.getElementById('ghiV'),au=document.getElementById('ghiA'),snd=document.getElementById('ghiSnd'),up=document.getElementById('ghiUp'),done=false,t0,y0=null,dy=0;
-var vert=innerWidth<innerHeight,k=Math.random()<.5?'':'s3_',m=/[?&]intro=(2b|s3)\b/.exec(location.search);if(m)k=m[1]==='s3'?'s3_':'';box.setAttribute('data-v',k||'2b');
+var vert=innerWidth<innerHeight*1.2,k=Math.random()<.5?'':'s3_',m=/[?&]intro=(2b|s3)\b/.exec(location.search);if(m)k=m[1]==='s3'?'s3_':'';box.setAttribute('data-v',k||'2b');if(k){var cr=box.querySelector('.ghi-cr');if(cr)cr.textContent='';}
 v.poster='img/intro/'+k+'poster_'+(vert?'v':'h')+'.jpg';v.src='img/intro/'+k+'intro_'+(vert?'v':'h')+'.mp4';au.src='img/intro/'+k+'music.m4a';
 var touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;document.getElementById('ghiUpT').textContent=touch?'위로 밀어 올려 보기':'스크롤하여 보기';if(touch)up.classList.add('t');
 var fadeA=function(){if(au.paused)return;var g=au.volume,i=setInterval(function(){g-=.08;if(g<=0){clearInterval(i);au.pause();}else au.volume=g;},60);};
