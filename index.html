@@ -3,9 +3,33 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>첫 화면 — GH패밀리오피스센터</title>
-<link rel="stylesheet" href="site.css?v=4ac1b0fe">
+<link rel="stylesheet" href="site.css?v=fdbcb6b5">
 </head>
 <body>
+<!--intro--><script>(function(){var R=document.documentElement,q=[],on=false;
+try{var mm=window.matchMedia,rm=mm&&mm('(prefers-reduced-motion: reduce)').matches,seen=localStorage.getItem('ghfo:introSeen'),v=document.createElement('video');
+on=!rm&&!seen&&!!(v.canPlayType&&v.canPlayType('video/mp4'))&&!/[?&]nointro\b/.test(location.search);}catch(e){on=false;}
+if(on)R.classList.add('ghi-on');
+window.__introWait=function(f){if(R.classList.contains('ghi-on'))q.push(f);else f();};
+window.__introDone=function(){R.classList.remove('ghi-on');var a=q;q=[];a.forEach(function(f){try{f();}catch(e){}});};})();</script>
+<div class="ghi" id="ghIntro" role="dialog" aria-label="소개 영상"><video id="ghiV" muted playsinline preload="auto" aria-hidden="true"></video><audio id="ghiA" preload="none"></audio>
+<button type="button" class="ghi-skip" id="ghiSkip">건너뛰기 ›</button><button type="button" class="ghi-snd" id="ghiSnd" aria-pressed="false">♪ 소리 켜기</button><div class="ghi-cr"></div></div>
+<script>(function(){var R=document.documentElement,box=document.getElementById('ghIntro');if(!R.classList.contains('ghi-on')){if(box)box.parentNode.removeChild(box);return;}
+var v=document.getElementById('ghiV'),au=document.getElementById('ghiA'),snd=document.getElementById('ghiSnd'),done=false,t0;
+var vert=innerWidth<innerHeight,k=Math.random()<.5?'':'s3_',m=/[?&]intro=(2b|s3)\b/.exec(location.search);if(m)k=m[1]==='s3'?'s3_':'';box.setAttribute('data-v',k||'2b');
+v.poster='img/intro/'+k+'poster_'+(vert?'v':'h')+'.jpg';v.src='img/intro/'+k+'intro_'+(vert?'v':'h')+'.mp4';au.src='img/intro/'+k+'music.m4a';
+try{localStorage.setItem('ghfo:introSeen','1');}catch(e){}
+var fadeA=function(){if(au.paused)return;var g=au.volume,i=setInterval(function(){g-=.08;if(g<=0){clearInterval(i);au.pause();}else au.volume=g;},60);};
+var end=function(){if(done)return;done=true;clearTimeout(t0);box.classList.add('out');fadeA();window.__introDone();setTimeout(function(){v.pause();if(box.parentNode)box.parentNode.removeChild(box);},900);};
+v.addEventListener('ended',end);v.addEventListener('error',end);
+t0=setTimeout(function(){if(v.currentTime<.05)end();},4000);
+var p=v.play();if(p&&p.catch)p.catch(end);
+document.getElementById('ghiSkip').addEventListener('click',end);
+addEventListener('keydown',function(e){if(e.key==='Escape')end();});
+snd.addEventListener('click',function(){if(au.paused){au.volume=1;au.currentTime=Math.min(v.currentTime,(au.duration||99)-.1);var on=function(){snd.textContent='♪ 소리 끄기';snd.setAttribute('aria-pressed','true');},q=au.play();if(q&&q.then)q.then(on,function(){});else on();}
+ else{au.pause();snd.textContent='♪ 소리 켜기';snd.setAttribute('aria-pressed','false');}});
+au.addEventListener('playing',function(){if(Math.abs(au.currentTime-v.currentTime)>.25)au.currentTime=v.currentTime;});
+})();</script><!--/intro-->
 <a href="#main" class="skip">본문 바로가기</a>
 <div class="util"><div class="in"><a href="insight.html#subscribe">세법 동향 구독</a><a href="about.html#location">오시는 길</a><a href="#" id="bigTxt">글자 크게 +</a></div></div>
 <header><div class="in">
@@ -354,5 +378,5 @@ if(H.startsWith('#bp=')){ if(H.includes('!')) document.documentElement.classList
  <div class="log" id="cbLog"></div>
  <form id="cbForm"><input id="cbIn" placeholder="예) 증여 공제, 신고 기한" aria-label="질문"><button type="submit">찾기</button></form>
 </div>
-<script src="site.js?v=04affb1a"></script>
+<script src="site.js?v=c7e5e315"></script>
 </body></html>

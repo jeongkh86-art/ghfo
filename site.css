@@ -706,3 +706,16 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 #dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
 #dg .dgFundB b{color:#8A2E1E}
 #dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+/*==인트로 시작==*/
+.ghi{display:none}
+.ghi-on body{overflow:hidden}
+.ghi-on .ghi{display:block;position:fixed;inset:0;z-index:2147483000;background:#0B0B0B;opacity:1;transition:opacity .85s ease}
+.ghi.out{opacity:0;pointer-events:none}
+.ghi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0B0B0B}
+.ghi button{position:absolute;font:inherit;font-size:14px;letter-spacing:.06em;color:rgba(255,255,255,.88);background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:9px 16px;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.ghi button:hover,.ghi button:focus-visible{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.7);outline:none}
+.ghi-skip{top:max(18px,env(safe-area-inset-top));right:18px}
+.ghi-snd{bottom:max(18px,env(safe-area-inset-bottom));right:18px}
+.ghi-cr{position:absolute;left:18px;bottom:max(24px,env(safe-area-inset-bottom));right:150px;font-size:11px;line-height:1.4;color:rgba(255,255,255,.42);letter-spacing:.02em}
+@media (prefers-reduced-motion: reduce){.ghi{display:none!important}}
+/*==인트로 끝==*/

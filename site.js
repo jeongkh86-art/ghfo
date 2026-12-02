@@ -27,7 +27,7 @@ document.getElementById('cbBtn').addEventListener('click',function(){cb.classLis
 document.getElementById('cbForm').addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(q){ask(q);inp.value=''}});
 })();
 /*==홈모션 시작==*/
-(function(){
+(window.__introWait||function(f){f();})(function(){
  if(!('IntersectionObserver' in window))return;
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var R=document.documentElement;R.classList.add('mo');
@@ -74,7 +74,7 @@ document.getElementById('cbForm').addEventListener('submit',function(e){e.preven
    c.addEventListener('pointermove',function(e){if(c.classList.contains('rv')&&!c.classList.contains('on'))return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transitionDelay='0ms';c.style.transition='transform .15s ease-out,box-shadow .25s ease';c.style.transform='perspective(800px) rotateX('+(-y*6).toFixed(2)+'deg) rotateY('+(x*6).toFixed(2)+'deg) translateY(-3px)';});
    c.addEventListener('pointerleave',function(){c.style.transform='';});});
  }
-})();
+});
 /*==홈모션 끝==*/
 /*==사례띠 시작==*/
 (function(){var bs=document.querySelectorAll('.hcase .cu2');if(!bs.length)return;
