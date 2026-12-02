@@ -40,7 +40,7 @@
   }
   function short(v) { v = fl(v); if (!v) return '0'; if (v >= EOK) return (Math.round(v / 1e7) / 10).toFixed(1) + '억'; if (v >= 10000) return comma(Math.round(v / 10000)) + '만'; return comma(v); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function eokIn(s) { var x = parseFloat(String(s == null ? '' : s).replace(/[,\s억원]/g, '')); return isFinite(x) ? x : 0; }
+  function eokIn(s) { var x = parseFloat(String(s == null ? '' : s).replace(/[−–]/g, '-').replace(/[,\s억원]/g, '')); return isFinite(x) ? x : 0; }
   function toWon(x) { return Math.round(x * EOK); }
   function gr(v, t) { return Math.round(v * Math.pow(GROW, t)); }
 
@@ -48,7 +48,7 @@
   var QS = [
     { id: 'biz', k: 'pick', q: '비상장법인을 운영 중이신가요?', help: '대표님이 주식을 가진 비상장 회사가 있으면 그 주식도 상속재산이 되어 세법으로 평가합니다. 없으시면 회사 질문은 건너뜁니다.',
       opts: [{ l: '예', v: true }, { l: '아니오', v: false }] },
-    { id: 'ni', k: 'num', skip: 1, q: '회사의 직전 3년 이익(당기순이익)은 얼마인가요?', help: '최근 결산부터 1년 전, 2년 전, 3년 전 순서로 넣으세요. 손실이 난 해는 앞에 − 를 붙이세요. 세법은 최근 해에 3, 그다음 2, 그 전 1 비중을 둬 평균을 냅니다.',
+    { id: 'ni', k: 'num', skip: 1, q: '회사의 직전 3년 이익(당기순이익)은 얼마인가요?', help: '최근 결산부터 1년 전, 2년 전, 3년 전 순서로 넣으세요. 손실이 난 해는 칸 앞 「이익」 단추를 눌러 「손실」로 바꾸세요. 세법은 최근 해에 3, 그다음 2, 그 전 1 비중을 둬 평균을 냅니다.',
       f: [{ id: 'ni1', l: '1년 전(최근 결산)', neg: 1 }, { id: 'ni2', l: '2년 전', neg: 1 }, { id: 'ni3', l: '3년 전', neg: 1 }] },
     { id: 'co', k: 'num', skip: 1, q: '회사의 자산과 부채는 얼마인가요?', help: '최근 재무상태표의 자산 총계와 부채 총계를 넣으세요. 자산에서 부채를 뺀 순자산이 주식 평가에 쓰입니다.',
       f: [{ id: 'ca', l: '회사 자산 총액' }, { id: 'cd', l: '회사 부채 총액' }] },
@@ -110,7 +110,8 @@
   /* ── 화면 ── */
   var S = { i: 0, a: {}, raw: {} };
   function steps() { return QS.filter(function (q) { return !(q.skip && S.a.biz && S.a.biz.v === false); }); }
-  function wonHint(id) { var x = eokIn(S.raw[id]); return S.raw[id] != null && String(S.raw[id]).trim() !== '' ? '= ' + wonFull(toWon(x)) : ''; }
+  function sgn(id, x) { return S.raw[id + '_m'] ? -Math.abs(x) : x; }   // 손실 단추(2026-12-02 아빠 「고객이 마이너스 넣기 어려우니 앞쪽에 -를 체크」)
+  function wonHint(id) { var x = sgn(id, eokIn(S.raw[id])); return S.raw[id] != null && String(S.raw[id]).trim() !== '' ? '= ' + wonFull(toWon(x)) : ''; }
   function render() {
     var qs = steps();
     if (S.i >= qs.length) return renderResult();
@@ -120,7 +121,7 @@
         var on = S.a[q.id] && S.a[q.id].v === o.v; return '<button type="button" class="dgO' + (on ? ' on' : '') + '" data-j="' + j + '">' + esc(o.l) + '</button>'; }).join('') + '</div>';
     } else {
       body = '<div class="dgNums">' + q.f.map(function (f) {
-        return '<div class="dgNum"><label for="dg_' + f.id + '">' + esc(f.l) + '</label><div class="dgIn"><input id="dg_' + f.id + '" data-id="' + f.id + '" type="text" inputmode="' + (f.neg ? 'text' : 'decimal') + '" autocomplete="off" placeholder="예) ' + (f.neg ? '3.5 또는 −1' : '12.5') + '" value="' + esc(S.raw[f.id] == null ? '' : S.raw[f.id]) + '"><span>억원</span></div><div class="dgWe" id="we_' + f.id + '">' + esc(wonHint(f.id)) + '</div></div>';
+        return '<div class="dgNum"><label for="dg_' + f.id + '">' + esc(f.l) + '</label><div class="dgIn">' + (f.neg ? '<button type="button" class="dgSg' + (S.raw[f.id + '_m'] ? ' m' : '') + '" data-id="' + f.id + '" aria-pressed="' + (S.raw[f.id + '_m'] ? 'true' : 'false') + '" aria-label="' + esc(f.l) + ' 이익 또는 손실">' + (S.raw[f.id + '_m'] ? '− 손실' : '+ 이익') + '</button>' : '') + '<input id="dg_' + f.id + '" data-id="' + f.id + '" type="text" inputmode="decimal" autocomplete="off" placeholder="예) ' + (f.neg ? '3.5' : '12.5') + '" value="' + esc(S.raw[f.id] == null ? '' : S.raw[f.id]) + '"><span>억원</span></div><div class="dgWe" id="we_' + f.id + '">' + esc(wonHint(f.id)) + '</div></div>';
       }).join('') + '</div><p class="dgTip">모르시는 칸은 비워 두시면 0원으로 계산합니다.</p><button type="button" class="btn dgNext">다음 →</button>';
     }
     root.innerHTML = '<div class="dgTop"><span class="dgBr">상속세 3분 진단</span><span class="dgN">질문 ' + (S.i + 1) + ' / ' + qs.length + '</span></div>' +
@@ -133,10 +134,11 @@
         x.oninput = function () { S.raw[x.dataset.id] = x.value; document.getElementById('we_' + x.dataset.id).textContent = wonHint(x.dataset.id); };
         x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); next(); } };
       });
+      [].forEach.call(root.querySelectorAll('.dgSg'), function (b) { b.onclick = function () { var id = b.dataset.id, m = S.raw[id + '_m'] = !S.raw[id + '_m']; b.className = 'dgSg' + (m ? ' m' : ''); b.setAttribute('aria-pressed', m ? 'true' : 'false'); b.textContent = m ? '− 손실' : '+ 이익'; document.getElementById('we_' + id).textContent = wonHint(id); }; });
       root.querySelector('.dgNext').onclick = next;
     }
     var bk = root.querySelector('.dgBack'); if (bk) bk.onclick = function () { S.i--; render(); top(); };
-    function next() { q.f.forEach(function (f) { var v = toWon(eokIn(S.raw[f.id])); S.a[f.id] = { v: f.neg ? v : Math.max(0, v), l: wonFull(f.neg ? v : Math.max(0, v)) }; }); S.i++; render(); top(); }
+    function next() { q.f.forEach(function (f) { var v = toWon(sgn(f.id, eokIn(S.raw[f.id]))); S.a[f.id] = { v: f.neg ? v : Math.max(0, v), l: wonFull(f.neg ? v : Math.max(0, v)) }; }); S.i++; render(); top(); }
   }
   function input() {
     var a = S.a, g = function (k) { return a[k] ? a[k].v : 0; }, biz = !!(a.biz && a.biz.v);
