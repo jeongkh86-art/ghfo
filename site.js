@@ -70,7 +70,7 @@ document.getElementById('cbForm').addEventListener('submit',function(e){e.preven
   addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(run);}},{passive:true});run();}
  /* ⑦ PC 카드 3D 기울기 */
  if(matchMedia('(hover:hover) and (pointer:fine) and (min-width:961px)').matches){
-  each('.card,.clink,.proc .pc',function(c){c.classList.add('tl');
+  each('.card,.clink,.proc .pc',function(c){c.classList.add('tilt3d');
    c.addEventListener('pointermove',function(e){if(c.classList.contains('rv')&&!c.classList.contains('on'))return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transitionDelay='0ms';c.style.transition='transform .15s ease-out,box-shadow .25s ease';c.style.transform='perspective(800px) rotateX('+(-y*6).toFixed(2)+'deg) rotateY('+(x*6).toFixed(2)+'deg) translateY(-3px)';});
    c.addEventListener('pointerleave',function(){c.style.transform='';});});
  }
