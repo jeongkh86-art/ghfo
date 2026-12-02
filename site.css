@@ -575,6 +575,10 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 #topics .tgl a{font-size:16px;color:var(--acc2);font-weight:600}
 #topics .rnote{font-size:16px;color:var(--mut);margin-top:16px}
 @media (max-width:599px){#topics .tg>summary{gap:10px;padding:16px 2px}#topics .tgtx b{font-size:18px}#topics .tgb{padding:0 0 20px}#topics .rl summary{padding:12px 4px}#topics .rl .rb{padding:0 4px 18px}#topics .tgl li{padding:12px 4px}}
+#topics .tg{border-left:0;border-right:0;border-top:0;border-radius:0}
+#topics .tg[open]{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;box-shadow:0 10px 28px rgba(60,40,10,.10);margin:14px 0;padding:0 16px}
+#topics .tg[open] .tgc,#topics .tg[open] .rl{background:#FAF6EF}
+#topics .tg[open] .rl .rwho{background:#fff}
 /* 갈래묶기 끝 */
 
 #dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
