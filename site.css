@@ -517,112 +517,6 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 #dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
 #dg .dgFundB b{color:#8A2E1E}
 #dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-/*==업그레이드245 시작==*/
-/* 구독, 해지, 3분 진단(2026-12-01) — 글자 16px 이상 */
-.hpf{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
-.cf .ag{display:inline!important;font-weight:400!important}
-.cf .ag input{width:auto}
-.dgFill{grid-column:1/-1;margin:0 0 6px;padding:12px 16px;border-radius:12px;background:#F3EBDF;color:#513528;font-weight:700;font-size:16px}
-.subBand .grid2{align-items:center;gap:40px}
-/* 첫 화면 진단 띠 */
-#diag{padding:64px 0}
-#diag .dgBox{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;border:1px solid var(--line);border-radius:var(--rad);background:#fff;padding:34px 36px;box-shadow:0 8px 24px rgba(36,27,20,.06)}
-#diag .eb{color:var(--acc2)}
-#diag p{color:var(--mut);font-size:17px;line-height:1.65;margin:8px 0 0}
-#diag .dgGo{display:flex;flex-direction:column;gap:10px}
-#diag .dgGo .btn{text-align:center}
-#diag .dgGo .row{display:flex;gap:8px}
-#diag .dgGo .row a{flex:1;text-align:center;border:1px solid var(--line);border-radius:999px;padding:10px 6px;color:var(--ink2);font-weight:700;font-size:16px;text-decoration:none;background:var(--bg)}
-@media(max-width:960px){#diag .dgBox{grid-template-columns:1fr;padding:26px 20px}}
-/* 진단 화면 */
-#dg{max-width:860px}
-#dg .dgLead{font-size:18px;color:var(--ink2);margin:0 0 18px}
-#dg .dgPick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-#dg .dgP{text-align:left;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:8px}
-#dg .dgP b{font-family:'Noto Serif KR','AppleMyungjo',serif;font-size:26px;color:var(--ink)}
-#dg .dgP span{font-size:17px;color:var(--mut);line-height:1.5}
-#dg .dgP em{font-style:normal;font-size:16px;font-weight:700;color:var(--acc2);margin-top:auto}
-#dg .dgP:hover,#dg .dgP:focus-visible{border-color:var(--acc)}
-#dg .dgTop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:16px;color:var(--mut);margin-bottom:8px}
-#dg .dgBr{font-weight:700;color:var(--ink2)}
-#dg .dgBar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:18px}
-#dg .dgBar i{display:block;height:100%;background:var(--acc);transition:width .3s}
-#dg .dgQt{font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:500;font-size:clamp(22px,3vw,28px);line-height:1.4;margin:0 0 18px;color:var(--ink)}
-#dg .dgOpts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-#dg .dgO{font-family:inherit;font-size:17px;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.4}
-#dg .dgO:hover,#dg .dgO:focus-visible{border-color:var(--acc);background:#fff}
-#dg .dgO.on{border-color:var(--ink2);background:#F3EBDF;font-weight:700}
-#dg .dgHelp{margin-top:16px;font-size:16px;color:var(--mut)}
-#dg .dgHelp summary{cursor:pointer;font-weight:700;color:var(--ink2)}
-#dg .dgHelp p,#dg .dgHelp li{line-height:1.65}
-#dg .dgNav{margin-top:14px}
-#dg .dgBack{font-family:inherit;font-size:16px;background:none;border:0;color:var(--ink2);font-weight:700;cursor:pointer;padding:8px 0}
-#dg .dgRes>.card{margin-bottom:16px}
-#dg .dgRt{font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:500;font-size:clamp(22px,3vw,30px);margin:6px 0 16px}
-#dg .dgRow{display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-#dg .dgRow .k{font-weight:700;font-size:17px;color:var(--ink)}
-#dg .dgRow .k small{display:block;font-weight:400;font-size:16px;color:var(--mut);margin-top:4px;line-height:1.5}
-#dg .dgRow .v{font-family:'Noto Serif KR','AppleMyungjo',serif;font-size:clamp(20px,2.6vw,26px);color:var(--ink2);text-align:right;white-space:nowrap}
-#dg .dgRow.soft .v{color:var(--acc2)}
-#dg .dgNote{margin:12px 0 0;padding:12px 16px;border-radius:12px;background:#F3EBDF;color:var(--ink2);font-size:16px}
-#dg .dgSt h3{font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:500;font-size:26px;margin:6px 0 10px}
-#dg .dgSt h3 small{display:block;font-family:inherit;font-size:16px;color:var(--mut);margin-top:4px}
-#dg .dgSt p{font-size:17px;line-height:1.65}
-#dg .dgEtc h4,#dg .dgMail h4{font-size:18px;margin:0 0 8px;color:var(--ink)}
-#dg .dgEtc ul{margin:0 0 16px;padding-left:20px;font-size:16px;line-height:1.65;color:var(--ink2)}
-#dg .dgAns li span{display:block;color:var(--mut)}
-#dg .dgDisc{font-size:16px;color:var(--mut);margin:12px 0 0}
-#dg .dgAct{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 18px}
-#dg .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink2);font-family:inherit;font-size:16px;cursor:pointer}
-#dg .dgMail p{font-size:16px;color:var(--mut);margin:0 0 12px}
-@media(max-width:700px){#dg .dgPick,#dg .dgOpts{grid-template-columns:1fr}#dg .dgRow{grid-template-columns:1fr}#dg .dgRow .v{text-align:left;white-space:normal}#dg .dgAct .btn{flex:1 1 100%;text-align:center}}
-@media print{.util,header,footer,.cbBtn,.cb,.phd,.skip,#dg .dgAct,#dg .dgMail,.noPrint{display:none!important}
- body{background:#fff!important;zoom:1!important}section{padding:0!important}#dg .card{box-shadow:none!important;break-inside:avoid}
- #dg .dgHelp{display:block}#dg .dgHelp>*{display:block}#dg .dgRes::before{content:'GH FAMILY OFFICE CENTER · 상속세 3분 진단';display:block;font-weight:700;font-size:16px;margin:0 0 10px;color:#513528}}
-/* 상속세 3분 진단(2026-12-02) — 억원 칸, 결과 표, 5년 막대, 증여 가로 막대 · 글자 16px 이상 */
-#dg .dgOpts3{grid-template-columns:repeat(3,1fr)}
-#dg .dgNums{display:grid;gap:14px;margin-bottom:6px}
-#dg .dgNum label{display:block;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:6px}
-#dg .dgIn{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
-#dg .dgIn:focus-within{border-color:var(--acc)}
-#dg .dgIn input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;padding:14px 16px;background:transparent;color:var(--ink);text-align:right}
-#dg .dgIn span{padding:0 16px 0 4px;font-size:17px;font-weight:700;color:var(--ink2)}
-#dg .dgWe{font-size:16px;color:var(--mut);margin-top:4px;min-height:1.4em;text-align:right}
-#dg .dgTip{font-size:16px;color:var(--mut);margin:6px 0 12px}
-#dg .dgNext{width:100%;font-family:inherit;font-size:17px;cursor:pointer;border:0}
-#dg .dgRt b{display:block;font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:600;font-size:clamp(30px,5vw,44px);color:var(--ink2);margin-top:6px}
-#dg .dgSub{margin:0 0 0 14px;border-left:3px solid var(--line);padding-left:12px}
-#dg .dgSub .dgRow{padding:10px 0}
-#dg .dgSub .dgRow .k{font-weight:600;font-size:16px}
-#dg .dgSub .dgRow .v{font-size:clamp(17px,2.2vw,20px)}
-#dg .dgFloor{margin:6px 0 10px;padding:12px 16px;border-radius:12px;background:#F3EBDF;color:var(--ink2);font-size:16px;font-weight:700;line-height:1.55}
-#dg .dgRow.big{border-top:2px solid var(--ink2)}
-#dg .dgRow.big .k{font-size:19px}
-#dg .dgRow.big .v{font-size:clamp(24px,3.2vw,32px);color:var(--ink)}
-#dg .dgFive h3,#dg .dgGift h3{font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:500;font-size:clamp(20px,2.6vw,26px);margin:6px 0 6px;line-height:1.4}
-#dg .dgCap{font-size:16px;color:var(--mut);margin:0 0 14px;line-height:1.55}
-#dg .dgT{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
-#dg .dgT th,#dg .dgT td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-#dg .dgT thead th{color:var(--mut);font-weight:700}
-#dg .dgT tbody th{text-align:left;color:var(--ink2)}
-#dg .dgT td small{display:block;font-size:16px;color:var(--mut)}
-#dg .dgLeg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px;color:var(--ink2);margin:0 0 12px}
-/* 꺾은선(2026-12-02 아빠 「꺾은선 그래프」 · 색 = site.css 갈색, 골드, 크림만) */
-#dg .dgCh{width:100%;margin:4px 0 12px;min-height:40px}
-#dg .dgSvg{display:block;width:100%;height:auto;overflow:visible}
-#dg .dgSvg text{font-family:inherit}
-#dg .dgLeg svg{vertical-align:middle;margin-right:6px}
-#dg .dgGt td,#dg .dgGt th{white-space:normal;vertical-align:top;line-height:1.4}
-#dg .dgGt td em{display:block;font-style:normal;font-weight:700;font-size:16px}
-#dg .dgGt td em.dn{color:var(--acc2)}
-#dg .dgGt td em.upx{color:#8A2E1E}
-#dg .dgShort{font-size:16px;font-weight:700;color:#8A2E1E}
-@media(max-width:700px){#dg .dgOpts3{grid-template-columns:repeat(3,1fr)}#dg .dgSub{margin-left:4px}#dg .dgT th,#dg .dgT td{padding:8px 3px}#dg .dgGt th:first-child{width:3.2em}}
-@media print{#dg .dgHead,#dg .dgGift,#dg .dgEtc{break-inside:auto!important}#dg .dgRow,#dg .dgCh,#dg .dgGt tr{break-inside:avoid}#dg .dgSvg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-/* 증여 그래프 3번 시안(2026-12-02 아빠 고름) — 위 총 세금 / 점선 / 아래 「그래서 얼마나 줄어드나」 */
-#dg .dgHr{border:0;border-top:1px dashed var(--line);margin:18px 0 0}
-#dg .dgGift .dgH4{font-size:18px;margin:16px 0 4px;color:#513528}
-/*==업그레이드245 끝==*/
 
 #dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
 #dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
@@ -736,3 +630,139 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 #topics .tg[open] .tgc,#topics .tg[open] .rl{background:#FAF6EF}
 #topics .tg[open] .rl .rwho{background:#fff}
 /* 갈래묶기 끝 */
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+/*==업그레이드245 시작==*/
+/* 구독, 해지, 3분 진단(2026-12-01) — 글자 16px 이상 */
+.hpf{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.cf .ag{display:inline!important;font-weight:400!important}
+.cf .ag input{width:auto}
+.dgFill{grid-column:1/-1;margin:0 0 6px;padding:12px 16px;border-radius:12px;background:#F3EBDF;color:#513528;font-weight:700;font-size:16px}
+.subBand .grid2{align-items:center;gap:40px}
+/* 첫 화면 진단 띠 */
+#diag{padding:64px 0}
+#diag .dgBox{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;border:1px solid var(--line);border-radius:var(--rad);background:#fff;padding:34px 36px;box-shadow:0 8px 24px rgba(36,27,20,.06)}
+#diag .eb{color:var(--acc2)}
+#diag p{color:var(--mut);font-size:17px;line-height:1.65;margin:8px 0 0}
+#diag .dgGo{display:flex;flex-direction:column;gap:10px}
+#diag .dgGo .btn{text-align:center}
+#diag .dgGo .row{display:flex;gap:8px}
+#diag .dgGo .row a{flex:1;text-align:center;border:1px solid var(--line);border-radius:999px;padding:10px 6px;color:var(--ink2);font-weight:700;font-size:16px;text-decoration:none;background:var(--bg)}
+@media(max-width:960px){#diag .dgBox{grid-template-columns:1fr;padding:26px 20px}}
+/* 진단 화면 */
+#dg{max-width:860px}
+#dg .dgLead{font-size:18px;color:var(--ink2);margin:0 0 18px}
+#dg .dgPick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#dg .dgP{text-align:left;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:8px}
+#dg .dgP b{font-family:'Noto Serif KR','AppleMyungjo',serif;font-size:26px;color:var(--ink)}
+#dg .dgP span{font-size:17px;color:var(--mut);line-height:1.5}
+#dg .dgP em{font-style:normal;font-size:16px;font-weight:700;color:var(--acc2);margin-top:auto}
+#dg .dgP:hover,#dg .dgP:focus-visible{border-color:var(--acc)}
+#dg .dgTop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:16px;color:var(--mut);margin-bottom:8px}
+#dg .dgBr{font-weight:700;color:var(--ink2)}
+#dg .dgBar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:18px}
+#dg .dgBar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+#dg .dgQt{font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:500;font-size:clamp(22px,3vw,28px);line-height:1.4;margin:0 0 18px;color:var(--ink)}
+#dg .dgOpts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#dg .dgO{font-family:inherit;font-size:17px;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.4}
+#dg .dgO:hover,#dg .dgO:focus-visible{border-color:var(--acc);background:#fff}
+#dg .dgO.on{border-color:var(--ink2);background:#F3EBDF;font-weight:700}
+#dg .dgHelp{margin-top:16px;font-size:16px;color:var(--mut)}
+#dg .dgHelp summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+#dg .dgHelp p,#dg .dgHelp li{line-height:1.65}
+#dg .dgNav{margin-top:14px}
+#dg .dgBack{font-family:inherit;font-size:16px;background:none;border:0;color:var(--ink2);font-weight:700;cursor:pointer;padding:8px 0}
+#dg .dgRes>.card{margin-bottom:16px}
+#dg .dgRt{font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:500;font-size:clamp(22px,3vw,30px);margin:6px 0 16px}
+#dg .dgRow{display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+#dg .dgRow .k{font-weight:700;font-size:17px;color:var(--ink)}
+#dg .dgRow .k small{display:block;font-weight:400;font-size:16px;color:var(--mut);margin-top:4px;line-height:1.5}
+#dg .dgRow .v{font-family:'Noto Serif KR','AppleMyungjo',serif;font-size:clamp(20px,2.6vw,26px);color:var(--ink2);text-align:right;white-space:nowrap}
+#dg .dgRow.soft .v{color:var(--acc2)}
+#dg .dgNote{margin:12px 0 0;padding:12px 16px;border-radius:12px;background:#F3EBDF;color:var(--ink2);font-size:16px}
+#dg .dgSt h3{font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:500;font-size:26px;margin:6px 0 10px}
+#dg .dgSt h3 small{display:block;font-family:inherit;font-size:16px;color:var(--mut);margin-top:4px}
+#dg .dgSt p{font-size:17px;line-height:1.65}
+#dg .dgEtc h4,#dg .dgMail h4{font-size:18px;margin:0 0 8px;color:var(--ink)}
+#dg .dgEtc ul{margin:0 0 16px;padding-left:20px;font-size:16px;line-height:1.65;color:var(--ink2)}
+#dg .dgAns li span{display:block;color:var(--mut)}
+#dg .dgDisc{font-size:16px;color:var(--mut);margin:12px 0 0}
+#dg .dgAct{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 18px}
+#dg .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink2);font-family:inherit;font-size:16px;cursor:pointer}
+#dg .dgMail p{font-size:16px;color:var(--mut);margin:0 0 12px}
+@media(max-width:700px){#dg .dgPick,#dg .dgOpts{grid-template-columns:1fr}#dg .dgRow{grid-template-columns:1fr}#dg .dgRow .v{text-align:left;white-space:normal}#dg .dgAct .btn{flex:1 1 100%;text-align:center}}
+@media print{.util,header,footer,.cbBtn,.cb,.phd,.skip,#dg .dgAct,#dg .dgMail,.noPrint{display:none!important}
+ body{background:#fff!important;zoom:1!important}section{padding:0!important}#dg .card{box-shadow:none!important;break-inside:avoid}
+ #dg .dgHelp{display:block}#dg .dgHelp>*{display:block}#dg .dgRes::before{content:'GH패밀리오피스센터 · 상속세 3분 진단';display:block;font-weight:700;font-size:16px;margin:0 0 10px;color:#513528}}
+/* 상속세 3분 진단(2026-12-02) — 억원 칸, 결과 표, 5년 막대, 증여 가로 막대 · 글자 16px 이상 */
+#dg .dgOpts3{grid-template-columns:repeat(3,1fr)}
+#dg .dgNums{display:grid;gap:14px;margin-bottom:6px}
+#dg .dgNum label{display:block;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:6px}
+#dg .dgIn{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+#dg .dgIn:focus-within{border-color:var(--acc)}
+#dg .dgIn input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;padding:14px 16px;background:transparent;color:var(--ink);text-align:right}
+#dg .dgIn span{padding:0 16px 0 4px;font-size:17px;font-weight:700;color:var(--ink2)}
+#dg .dgWe{font-size:16px;color:var(--mut);margin-top:4px;min-height:1.4em;text-align:right}
+#dg .dgTip{font-size:16px;color:var(--mut);margin:6px 0 12px}
+#dg .dgNext{width:100%;font-family:inherit;font-size:17px;cursor:pointer;border:0}
+#dg .dgRt b{display:block;font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:600;font-size:clamp(30px,5vw,44px);color:var(--ink2);margin-top:6px}
+#dg .dgSub{margin:0 0 0 14px;border-left:3px solid var(--line);padding-left:12px}
+#dg .dgSub .dgRow{padding:10px 0}
+#dg .dgSub .dgRow .k{font-weight:600;font-size:16px}
+#dg .dgSub .dgRow .v{font-size:clamp(17px,2.2vw,20px)}
+#dg .dgFloor{margin:6px 0 10px;padding:12px 16px;border-radius:12px;background:#F3EBDF;color:var(--ink2);font-size:16px;font-weight:700;line-height:1.55}
+#dg .dgRow.big{border-top:2px solid var(--ink2)}
+#dg .dgRow.big .k{font-size:19px}
+#dg .dgRow.big .v{font-size:clamp(24px,3.2vw,32px);color:var(--ink)}
+#dg .dgFive h3,#dg .dgGift h3{font-family:'Noto Serif KR','AppleMyungjo',serif;font-weight:500;font-size:clamp(20px,2.6vw,26px);margin:6px 0 6px;line-height:1.4}
+#dg .dgCap{font-size:16px;color:var(--mut);margin:0 0 14px;line-height:1.55}
+#dg .dgT{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+#dg .dgT th,#dg .dgT td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+#dg .dgT thead th{color:var(--mut);font-weight:700}
+#dg .dgT tbody th{text-align:left;color:var(--ink2)}
+#dg .dgT td small{display:block;font-size:16px;color:var(--mut)}
+#dg .dgLeg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px;color:var(--ink2);margin:0 0 12px}
+/* 꺾은선(2026-12-02 아빠 「꺾은선 그래프」 · 색 = site.css 갈색, 골드, 크림만) */
+#dg .dgCh{width:100%;margin:4px 0 12px;min-height:40px}
+#dg .dgSvg{display:block;width:100%;height:auto;overflow:visible}
+#dg .dgSvg text{font-family:inherit}
+#dg .dgLeg svg{vertical-align:middle;margin-right:6px}
+#dg .dgGt td,#dg .dgGt th{white-space:normal;vertical-align:top;line-height:1.4}
+#dg .dgGt td em{display:block;font-style:normal;font-weight:700;font-size:16px}
+#dg .dgGt td em.dn{color:var(--acc2)}
+#dg .dgGt td em.upx{color:#8A2E1E}
+#dg .dgShort{font-size:16px;font-weight:700;color:#8A2E1E}
+@media(max-width:700px){#dg .dgOpts3{grid-template-columns:repeat(3,1fr)}#dg .dgSub{margin-left:4px}#dg .dgT th,#dg .dgT td{padding:8px 3px}#dg .dgGt th:first-child{width:3.2em}}
+@media print{#dg .dgHead,#dg .dgGift,#dg .dgEtc{break-inside:auto!important}#dg .dgRow,#dg .dgCh,#dg .dgGt tr{break-inside:avoid}#dg .dgSvg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 증여 그래프 3번 시안(2026-12-02 아빠 고름) — 위 총 세금 / 점선 / 아래 「그래서 얼마나 줄어드나」 */
+#dg .dgHr{border:0;border-top:1px dashed var(--line);margin:18px 0 0}
+#dg .dgGift .dgH4{font-size:18px;margin:16px 0 4px;color:#513528}
+/*==업그레이드245 끝==*/
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}

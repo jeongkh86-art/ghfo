@@ -210,7 +210,7 @@
       '<div class="dgRows">' + rows + '</div></div>' +
       '<div class="card dgFive"><div class="eb">EVERY 5 YEARS · 5년마다 상속세 변화</div><h3>20년 뒤 상속세 ' + won(R.five[4].inh) + (up > 0 ? ', 지금보다 ' + won(up) + ' 늘어남' : '') + '</h3>' +
       '<p class="dgCap">재산과 비상장주식 가치가 해마다 3%씩 늘어날 때(물가상승률 3% 가정)</p><div class="dgCh" data-ch="five" role="img" aria-label="' + esc('5년마다 상속세 : ' + R.five.map(y5).join(', ')) + '"></div>' + tbl + '</div>' +
-      '<div class="card dgGift"><div class="eb">GIFT EVERY 10 YEARS · 10년마다 증여하면</div><h3>자녀에게 10년마다 재산을 증여하면 총 세금</h3><p class="dgCap">총 세금 = 그때까지 낸 증여세 + 상속세' + (A.kids ? ', 자녀 1명당 10년마다 1억씩 / 5억씩' + (A.kids > 1 ? '(자녀 ' + A.kids + '명이면 한 번에 ' + A.kids + '억 / ' + A.kids * 5 + '억)' : '') + '<br>상속은 직전 증여일부터 10년 하루 뒤' : '') + '</p>' + gHtml + (R.gift ? '<div class="dgFund"><p class="dgFundA">1억원, 5억원은 자녀가 증여세를 자기 돈으로 낼 수 있는 수준(자금출처)을 고려해 가정한 금액입니다.</p><p class="dgFundB"><b>GH FAMILY OFFICE CENTER</b>는 자녀의 자금출처 없이도 자산을 추가로 이전하는 전략을 <b>다수 보유</b>하고 있습니다.</p><a class="dgFundGo" href="contact.html?area=' + encodeURIComponent('상속·사전증여 설계') + '#form">자금출처 없는 이전 전략 상담 →</a></div>' : '') + '</div>' +
+      '<div class="card dgGift"><div class="eb">GIFT EVERY 10 YEARS · 10년마다 증여하면</div><h3>자녀에게 10년마다 재산을 증여하면 총 세금</h3><p class="dgCap">총 세금 = 그때까지 낸 증여세 + 상속세' + (A.kids ? ', 자녀 1명당 10년마다 1억씩 / 5억씩' + (A.kids > 1 ? '(자녀 ' + A.kids + '명이면 한 번에 ' + A.kids + '억 / ' + A.kids * 5 + '억)' : '') + '<br>상속은 직전 증여일부터 10년 하루 뒤' : '') + '</p>' + gHtml + (R.gift ? '<div class="dgFund"><p class="dgFundA">1억원, 5억원은 자녀가 증여세를 자기 돈으로 낼 수 있는 수준(자금출처)을 고려해 가정한 금액입니다.</p><p class="dgFundB"><b>GH패밀리오피스센터</b>는 자녀의 자금출처 없이도 자산을 추가로 이전하는 전략을 <b>다수 보유</b>하고 있습니다.</p><a class="dgFundGo" href="contact.html?area=' + encodeURIComponent('상속·사전증여 설계') + '#form">자금출처 없는 이전 전략 상담 →</a></div>' : '') + '</div>' +
       '<div class="card dgEtc"><h4>가정</h4><ul>' + assume.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<h4>확인 필요</h4><ul>' + check.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<details class="dgHelp"><summary>넣은 답과 계산 근거</summary><ul class="dgAns">' + steps().map(function (q) { return q.k === 'pick' ? '<li><span>' + esc(q.q) + '</span><b>' + esc(S.a[q.id] ? S.a[q.id].l : '') + '</b></li>' : q.f.map(function (f) { return '<li><span>' + esc(f.l) + '</span><b>' + esc(S.a[f.id] ? S.a[f.id].l : '0원') + '</b></li>'; }).join(''); }).join('') + '</ul><ul>' +
@@ -231,7 +231,7 @@
     document.getElementById('dgGo').onclick = function () {
       try { sessionStorage.setItem('ghfoDiag', JSON.stringify({ area: '상속세 절감 비교', owner: A.biz, memo: '[상속세 3분 진단]\n' + ansTxt + '\n결과 : ' + summary })); } catch (e) {}
     };
-    document.getElementById('dgPdf').onclick = function () { [].forEach.call(root.querySelectorAll('#dgResult details'), function (d) { d.open = true; }); document.title = '상속세 3분 진단 결과 — GH FAMILY OFFICE CENTER'; window.print(); };
+    document.getElementById('dgPdf').onclick = function () { [].forEach.call(root.querySelectorAll('#dgResult details'), function (d) { d.open = true; }); document.title = '상속세 3분 진단 결과 — GH패밀리오피스센터'; window.print(); };
     document.getElementById('dgRe').onclick = function () { LAST = null; S.i = 0; S.a = {}; S.raw = {}; render(); top(); };
     var f = document.getElementById('dgMailF'), m = document.getElementById('dgMsg');
     function say(t, ok) { m.textContent = t; m.style.display = 'block'; m.style.color = ok ? '#513528' : '#8A2E1E'; }
