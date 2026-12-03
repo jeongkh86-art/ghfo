@@ -727,3 +727,9 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 #trend .rnone{color:var(--mut);padding:18px 6px}
 @media (max-width:599px){#trend .rl summary{padding:14px 2px}#trend .rl summary h3{font-size:17px}#trend .rl .rb{padding:0 2px 18px}}
 /* 해설목록 끝 */
+
+/* 로고 A안 + 영문 Montserrat (2026-12-03) */
+@font-face{font-family:'GHMont';src:url(fonts/Montserrat-400-cap.woff2) format('woff2');font-weight:400;font-display:swap}
+.logo svg.ghA{width:76px;height:49px}
+.logo small,.ghEn{font-family:'GHMont','Montserrat',sans-serif;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:960px){.logo svg.ghA{width:64px;height:42px}}
