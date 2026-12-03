@@ -631,7 +631,7 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 @media(max-width:700px){#dg .dgPick,#dg .dgOpts{grid-template-columns:1fr}#dg .dgRow{grid-template-columns:1fr}#dg .dgRow .v{text-align:left;white-space:normal}#dg .dgAct .btn{flex:1 1 100%;text-align:center}}
 @media print{.util,header,footer,.cbBtn,.cb,.phd,.skip,#dg .dgAct,#dg .dgMail,.noPrint{display:none!important}
  body{background:#fff!important;zoom:1!important}section{padding:0!important}#dg .card{box-shadow:none!important;break-inside:avoid}
- #dg .dgHelp{display:block}#dg .dgHelp>*{display:block}#dg .dgRes::before{content:'GH패밀리오피스센터 · 상속세 3분 진단';display:block;font-weight:700;font-size:16px;margin:0 0 10px;color:#513528}}
+ #dg .dgHelp{display:block}#dg .dgHelp>*{display:block}#dg .dgRes::before{content:'GH FAMILY OFFICE CENTER · 상속세 3분 진단';display:block;font-weight:700;font-size:16px;margin:0 0 10px;color:#513528}}
 /* 상속세 3분 진단(2026-12-02) — 억원 칸, 결과 표, 5년 막대, 증여 가로 막대 · 글자 16px 이상 */
 #dg .dgOpts3{grid-template-columns:repeat(3,1fr)}
 #dg .dgNums{display:grid;gap:14px;margin-bottom:6px}

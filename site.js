@@ -23,7 +23,7 @@ function ask(q){say(q,'u');var w=q.replace(/[?.,!]/g,' ').split(/\s+/).filter(Bo
  if(!best[0].s){say('미리 준비한 답에서 찾지 못했어요. 상담 신청 쪽에 남겨 주세요.','b');return}
  say(best[0].f.a,'b','['+best[0].f.c+'] '+best[0].f.q);var more=best.slice(1,3).filter(function(x){return x.s>0}).map(function(x){return x.f});if(more.length)chips(more)}
 var first=true;
-document.getElementById('cbBtn').addEventListener('click',function(){cb.classList.toggle('open');if(first){first=false;say('안녕하세요. GH패밀리오피스센터 FAQ 도우미(모형)입니다. 궁금한 것을 적거나 아래를 눌러 보세요.','b');chips([FAQ[0],FAQ[6],FAQ[13]])}if(cb.classList.contains('open'))inp.focus()});
+document.getElementById('cbBtn').addEventListener('click',function(){cb.classList.toggle('open');if(first){first=false;say('안녕하세요. GH FAMILY OFFICE CENTER FAQ 도우미(모형)입니다. 궁금한 것을 적거나 아래를 눌러 보세요.','b');chips([FAQ[0],FAQ[6],FAQ[13]])}if(cb.classList.contains('open'))inp.focus()});
 document.getElementById('cbForm').addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(q){ask(q);inp.value=''}});
 })();
 /*==홈모션 시작==*/

@@ -12674,7 +12674,7 @@ window.__FSPDF={M:"AAEAAAAMAIAAAwBARFNJRwAAAAEACfTYAAAACEdQT1MBV/JlAAnmoAAADjZPU
     var onForm = false;
     function foot() {   
       f(false, 12, INK3); var y1 = PH - 30, y2 = PH - 15;
-      doc.text('GH패밀리오피스센터, ' + name + ' 주식평가 및 사업용비율', ML, y1);
+      doc.text('GH FAMILY OFFICE CENTER, ' + name + ' 주식평가 및 사업용비율', ML, y1);
       doc.text(page + '쪽', PW - MR, y1, { align: 'right' });
       doc.text(DISC, ML, y2); onForm = false;
     }
@@ -13347,7 +13347,7 @@ window.__FSPDF={M:"AAEAAAAMAIAAAwBARFNJRwAAAAEACfTYAAAACEdQT1MBV/JlAAnmoAAADjZPU
       ws.columns = cols.map(function (w) { return { width: w }; });
       var last = colL(cols.length);
       ws.mergeCells('A1:' + last + '1'); var t = ws.getCell('A1'); t.value = title; t.font = font({ size: 16, bold: true, color: { argb: C.fg } }); t.fill = fill(C.fd); t.alignment = { vertical: 'middle', indent: 1 }; ws.getRow(1).height = 32;
-      ws.mergeCells('A2:' + last + '2'); var s = ws.getCell('A2'); s.value = 'GH패밀리오피스센터    작성 ' + st.t + '    ' + o.eng; s.font = font({ color: { argb: C.fb } }); s.fill = fill(C.fc); s.alignment = { vertical: 'middle', indent: 1 }; ws.getRow(2).height = 20;
+      ws.mergeCells('A2:' + last + '2'); var s = ws.getCell('A2'); s.value = 'GH FAMILY OFFICE CENTER    작성 ' + st.t + '    ' + o.eng; s.font = font({ color: { argb: C.fb } }); s.fill = fill(C.fc); s.alignment = { vertical: 'middle', indent: 1 }; ws.getRow(2).height = 20;
       return ws;
     }
     function hdr(ws, r, vals) { var row = ws.getRow(r); vals.forEach(function (v, i) { var c = row.getCell(i + 1); c.value = v; c.font = font({ bold: true, color: { argb: C.fg } }); c.fill = fill(C.fd); c.alignment = { vertical: 'middle', horizontal: i ? 'center' : 'left', indent: i ? 0 : 1, wrapText: true }; }); row.height = 22; }
