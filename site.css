@@ -733,3 +733,6 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 .logo svg.ghA{width:76px;height:49px}
 .logo small,.ghEn{font-family:'GHMont','Montserrat',sans-serif;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:960px){.logo svg.ghA{width:64px;height:42px}}
+/* 영어만(2026-12-03) */
+.logo small{font-size:16px;color:#14213D;letter-spacing:.1em}
+@media (max-width:960px){.logo small{font-size:15px;letter-spacing:.08em}}
