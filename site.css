@@ -650,6 +650,86 @@ form.cf .rq{font-style:normal;font-size:16px;font-weight:700;color:#A0782C;margi
 #dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
 #dg .dgFundB b{color:#8A2E1E}
 #dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+#dg .dgSg{flex:none;margin:6px 0 6px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F1E6;color:var(--ink2);font:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}
+#dg .dgSg.m{background:#513528;border-color:#513528;color:#fff}
+/* 자금출처 문구 강조(2026-12-02 아빠 「이걸 좀 강조하고 싶은데」) */
+#dg .dgFund{margin:14px 0 4px;padding:16px 18px;border-radius:12px;background:#F3EBDF;border-left:5px solid var(--acc)}
+#dg .dgFund p{margin:0;line-height:1.6}
+#dg .dgFundA{font-size:16px;color:var(--ink2)}
+#dg .dgFundB{margin-top:8px!important;font-size:clamp(18px,2.3vw,21px);font-weight:700;color:var(--ink)}
+#dg .dgFundB b{color:#8A2E1E}
+#dg .dgFundGo{display:inline-block;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 /*==업그레이드245 시작==*/
 /* 구독, 해지, 3분 진단(2026-12-01) — 글자 16px 이상 */
 .hpf{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
