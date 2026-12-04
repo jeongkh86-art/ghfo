@@ -10,7 +10,7 @@
 (function () {
   var root = document.getElementById('dg'); if (!root) return;
   var E = window.DIAG_ENG || {};
-  var TE = E.TaxEngine, IGTC = E.IGTC;
+  var TE = E.TaxEngine, IGTC = E.IGTC, ACQ = E.ACQ;   /* 2026-12-04 일꾼 계산기누락맵 — 총 세금에 부동산 취득세(증여 받은 부동산, 상속 받은 부동산) 넣음 · 되돌리기 _구버전/diag_누락맵전_261204.js */
   var EOK = 100000000, Y = (new Date()).getFullYear();
   var SH = 10000, GROW = 1.03, PTS = [0, 5, 10, 15, 20], NS = [10, 20, 30], PLANS = [0, 1 * EOK, 5 * EOK], DAY = 1 / 365;   // PLANS = 자녀 1명당 한 번 증여 금액(2026-12-02 · 종전 = 총액을 자녀 수로 나눔)
   /* 날짜 = { y 년, d 일 } · 3% 늘림 = 날짜 비례(1일 = 1/365년)
@@ -18,6 +18,8 @@
      상속(그래프 「n년 뒤」) = 직전 증여일부터 10년 하루 뒤(n년 n/10일 뒤) → 상속 전 10년 이내 가산(§13①1호) 안 됨 · 그날 증여는 안 함(상속일 전 증여만)
      10년 이내 = 상속일 − 10년 ≤ 증여일 — 딱 10년(같은 날)은 가산(ISV 「N ≤ 10」과 같음), 10년 + 1일은 가산 안 함 */
   function tY(T) { return T.y + T.d * DAY; }
+  function ymd(T) { var d = new Date(); d.setFullYear(d.getFullYear() + T.y); d.setDate(d.getDate() + T.d); return d.toISOString().slice(0, 10); }
+  function acqT(o) { if (!ACQ || !(o.price > 0)) return 0; var r = ACQ.calc(o); return r && !r.err ? (r.total10 != null ? r.total10 : r.total) : 0; }   /* 취득세 + 지방교육세 + 농어촌특별세(엔진 total) · 부동산 = 주택 아닌 일반 부동산 가정 */
   function within10(G, I) { return I.y - 10 < G.y || (I.y - 10 === G.y && I.d <= G.d); }
   function giftDate(k) { return { y: 10 * k, d: k }; }
   function inhDate(n, exact) { return { y: n, d: n / 10 - (exact ? 1 : 0) }; }   // exact = 직전 증여일부터 딱 10년(경계 시험용)
@@ -76,7 +78,7 @@
     if (typeof T === 'number') T = { y: T, d: 0 };
     var t = tY(T), st = stockAt(A, t), stock = st ? st.value : 0;
     var re = gr(A.re, t), pd = gr(A.pd, t), cash = gr(A.cash, t);
-    var gTax = 0, prior = 0, pBase = 0, pTax = 0, shortOf = false, gifts = [], given = 0, stock0 = st ? st.v0 : 0;
+    var gTax = 0, gAcq = 0, reSh = (stock0 => stock0 + A.re > 0 ? A.re / (stock0 + A.re) : 0)(st ? st.v0 : 0), prior = 0, pBase = 0, pTax = 0, shortOf = false, gifts = [], given = 0, stock0 = st ? st.v0 : 0;
     if (G && A.kids > 0) {
       var per = G, tot = per * A.kids;
       for (var k = 0; tY(giftDate(k)) < t; k++) {
@@ -85,8 +87,9 @@
         if (avail < tot) shortOf = true;
         var r = IGTC.gift({ amount: per, rel: 'parent' });
         gTax += r.payable10 * A.kids;
+        var reG = Math.round(Math.min(per, Math.max(0, avail) / A.kids) * reSh), aG = acqT({ kind: 'land', cause: 'gift', owner: 'person', metro: '', price: reG, part: reG, date: ymd(D) }) * A.kids; gAcq += aG;   /* 증여한 몫 중 부동산 몫(지금 부동산 : 주식 비율) × 증여 취득세(시가인정액 · 지방세법 §10의2①) */
         if (add) { prior += tot; pBase += r.taxBase * A.kids; pTax += r.calculatedTax * A.kids; }
-        gifts.push({ at: D, t: g, tot: tot, per: per, tax: r.payable10 * A.kids, added: add });
+        gifts.push({ at: D, t: g, tot: tot, per: per, tax: r.payable10 * A.kids, acq: aG, added: add });
         given += gr(tot, t - g);
       }
     }
@@ -97,8 +100,8 @@
     var o = { estate: stock + re + cash, debts: pd, spouse: !!A.sp, kids: A.kids, financial: Math.max(0, cash - pd) };
     /* 배우자 = spouseActual 안 넣음 → 엔진이 법정상속분 상당액(배우자 1.5 : 자녀 1)을 실제 받는 금액으로 봄 · 공제 = 최소 5억, 법정상속분 한도, 30억 한도(공개 계산기 「상속세 절감 비교」와 같음 · 2026-12-02 아빠 「법정한도분까지 해야지」) */
     if (prior) { o.prior = prior; o.priorBase = pBase; o.priorTax = pTax; o.priorHeir = prior; }
-    var h = IGTC.inherit(o);
-    return { t: T.y, T: T, G: G, prior: prior, st: st, stock: stock, re: re, cash: cash, pd: pd, h: h, inh: h.payable10, giftTax: gTax, total: gTax + h.payable10, gifts: gifts, short: shortOf };
+    var h = IGTC.inherit(o), iAcq = acqT({ kind: 'land', cause: 'inh', price: Math.max(0, re), date: ymd(T) });   /* 상속 받은 부동산 취득세(시가표준액 = 시가 가정 · 상속세 절감 비교 탭 기본값과 같음 · 지방세법 §10의2②1호) */
+    return { t: T.y, T: T, G: G, prior: prior, st: st, stock: stock, re: re, cash: cash, pd: pd, h: h, inh: h.payable10, giftTax: gTax, giftAcq: gAcq, inhAcq: iAcq, acq: gAcq + iAcq, total: gTax + h.payable10 + gAcq + iAcq, gifts: gifts, short: shortOf };
   }
   function calc(A) {
     var now = at(A, 0, 0);
@@ -183,8 +186,8 @@
           return '<tr><th>' + GX[gi] + '</th>' + g.map(function (x, pi) {
             if (x.short) return '<td class="dgGc" data-n="' + NS[gi] + '" data-p="' + pi + '" data-short="1"><span class="dgShort">재산 부족</span></td>';
             var d = g[0].total - x.total;
-            return '<td class="dgGc" data-n="' + NS[gi] + '" data-p="' + pi + '" data-v="' + x.total + '" data-gift="' + x.giftTax + '" data-inh="' + x.inh + '" data-prior="' + x.prior + '" data-save="' + d + '" title="' + PL[pi] + ', 증여세 ' + wonFull(x.giftTax) + ' + 상속세 ' + wonFull(x.inh) + '">' + won(x.total) +
-              (pi && !g[0].short ? '<em class="' + (d >= 0 ? 'dn' : 'upx') + '">' + won(Math.abs(d)) + (d >= 0 ? ' 줄어듦' : ' 늘어남') + '</em>' : '') + (x.giftTax ? '<small>증여세 ' + won(x.giftTax) + ' 포함</small>' : '') + '</td>';
+            return '<td class="dgGc" data-n="' + NS[gi] + '" data-p="' + pi + '" data-v="' + x.total + '" data-acq="' + (x.acq || 0) + '" data-gift="' + x.giftTax + '" data-inh="' + x.inh + '" data-prior="' + x.prior + '" data-save="' + d + '" title="' + PL[pi] + ', 증여세 ' + wonFull(x.giftTax) + ' + 상속세 ' + wonFull(x.inh) + '">' + won(x.total) +
+              (pi && !g[0].short ? '<em class="' + (d >= 0 ? 'dn' : 'upx') + '">' + won(Math.abs(d)) + (d >= 0 ? ' 줄어듦' : ' 늘어남') + '</em>' : '') + (x.giftTax ? '<small>증여세 ' + won(x.giftTax) + ' 포함</small>' : '') + (x.acq ? '<small>취득세 ' + won(x.acq) + ' 포함</small>' : '') + '</td>';
           }).join('') + '</tr>';
         }).join('') + '</tbody></table>';
     }
@@ -197,6 +200,7 @@
       '자녀 모두 성년, 일괄공제 5억원과 기초 2억원 + 자녀 1명당 5천만원 중 큰 쪽' + (A.sp && !A.kids ? '(배우자만 상속하면 일괄공제 안 됨 → 기초 2억원)' : ''),
       '금융재산 상속공제 = 현금, 금융자산 − 개인 부채(개인 부채를 금융 부채로 봄), 장례비용 = 최소 500만원',
       '가업상속공제, 동거주택공제, 10년 안에 이미 한 증여 없음',
+      R.gift ? '총 세금의 부동산 취득세 = 주택이 아닌 일반 부동산 가정(증여 4%, 상속 3.16% · 지방교육세, 농어촌특별세 포함) — 증여 = 시가, 상속 = 시가표준액을 시가로 봄(실제 공시가격이면 더 적음), 증여한 몫 중 부동산 몫 = 지금 부동산 : 주식 비율' : '',
       '5년마다 = 개인 부동산, 현금, 부채와 비상장주식 평가액이 모두 해마다 3%씩 늘어남(주식은 지금 평가액에서 3%씩 늘린다고 단순하게 봄, 실제 이익, 자산 변화와는 다를 수 있음)',
       R.gift ? '증여 = 자녀 1명당 10년마다 1억원어치씩 또는 5억원어치씩(부동산이나 주식)' + (A.kids > 1 ? '(자녀 ' + A.kids + '명이면 한 번에 ' + A.kids + '억원 또는 ' + A.kids * 5 + '억원)' : '') + ', 지금부터 10년 하루 간격으로 줘서 앞 증여와 합산되지 않고 증여재산공제(성년 5천만원)를 다시 씀, 증여세는 자녀가 냄' : '',
       R.gift ? '상속은 직전 증여일부터 10년 하루 뒤로 봄(상증법 §13①1호 10년 이내 가산 피함) — 「10년 뒤」 = 10년 1일 뒤, 「20년 뒤」 = 20년 2일 뒤, 「30년 뒤」 = 30년 3일 뒤, 상속일에는 증여하지 않음' : '',
@@ -210,7 +214,7 @@
       '<div class="dgRows">' + rows + '</div></div>' +
       '<div class="card dgFive"><div class="eb">EVERY 5 YEARS · 5년마다 상속세 변화</div><h3>20년 뒤 상속세 ' + won(R.five[4].inh) + (up > 0 ? ', 지금보다 ' + won(up) + ' 늘어남' : '') + '</h3>' +
       '<p class="dgCap">재산과 비상장주식 가치가 해마다 3%씩 늘어날 때(물가상승률 3% 가정)</p><div class="dgCh" data-ch="five" role="img" aria-label="' + esc('5년마다 상속세 : ' + R.five.map(y5).join(', ')) + '"></div>' + tbl + '</div>' +
-      '<div class="card dgGift"><div class="eb">GIFT EVERY 10 YEARS · 10년마다 증여하면</div><h3>자녀에게 10년마다 재산을 증여하면 총 세금</h3><p class="dgCap">총 세금 = 그때까지 낸 증여세 + 상속세' + (A.kids ? ', 자녀 1명당 10년마다 1억씩 / 5억씩' + (A.kids > 1 ? '(자녀 ' + A.kids + '명이면 한 번에 ' + A.kids + '억 / ' + A.kids * 5 + '억)' : '') + '<br>상속은 직전 증여일부터 10년 하루 뒤' : '') + '</p>' + gHtml + (R.gift ? '<div class="dgFund"><p class="dgFundA">1억원, 5억원은 자녀가 증여세를 자기 돈으로 낼 수 있는 수준(자금출처)을 고려해 가정한 금액입니다.</p><p class="dgFundB"><b>GH패밀리오피스센터</b>는 자녀의 자금출처 없이도 자산을 추가로 이전하는 전략을 <b>다수 보유</b>하고 있습니다.</p><a class="dgFundGo" href="contact.html?area=' + encodeURIComponent('상속·사전증여 설계') + '#form">자금출처 없는 이전 전략 상담 →</a></div>' : '') + '</div>' +
+      '<div class="card dgGift"><div class="eb">GIFT EVERY 10 YEARS · 10년마다 증여하면</div><h3>자녀에게 10년마다 재산을 증여하면 총 세금</h3><p class="dgCap">총 세금 = 그때까지 낸 증여세 + 상속세 + 부동산 취득세(증여, 상속 받을 때)' + (A.kids ? ', 자녀 1명당 10년마다 1억씩 / 5억씩' + (A.kids > 1 ? '(자녀 ' + A.kids + '명이면 한 번에 ' + A.kids + '억 / ' + A.kids * 5 + '억)' : '') + '<br>상속은 직전 증여일부터 10년 하루 뒤' : '') + '</p>' + gHtml + (R.gift ? '<div class="dgFund"><p class="dgFundA">1억원, 5억원은 자녀가 증여세를 자기 돈으로 낼 수 있는 수준(자금출처)을 고려해 가정한 금액입니다.</p><p class="dgFundB"><b>GH FAMILY OFFICE CENTER</b>는 자녀의 자금출처 없이도 자산을 추가로 이전하는 전략을 <b>다수 보유</b>하고 있습니다.</p><a class="dgFundGo" href="contact.html?area=' + encodeURIComponent('상속·사전증여 설계') + '#form">자금출처 없는 이전 전략 상담 →</a></div>' : '') + '</div>' +
       '<div class="card dgEtc"><h4>가정</h4><ul>' + assume.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<h4>확인 필요</h4><ul>' + check.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<details class="dgHelp"><summary>넣은 답과 계산 근거</summary><ul class="dgAns">' + steps().map(function (q) { return q.k === 'pick' ? '<li><span>' + esc(q.q) + '</span><b>' + esc(S.a[q.id] ? S.a[q.id].l : '') + '</b></li>' : q.f.map(function (f) { return '<li><span>' + esc(f.l) + '</span><b>' + esc(S.a[f.id] ? S.a[f.id].l : '0원') + '</b></li>'; }).join(''); }).join('') + '</ul><ul>' +
@@ -231,7 +235,7 @@
     document.getElementById('dgGo').onclick = function () {
       try { sessionStorage.setItem('ghfoDiag', JSON.stringify({ area: '상속세 절감 비교', owner: A.biz, memo: '[상속세 3분 진단]\n' + ansTxt + '\n결과 : ' + summary })); } catch (e) {}
     };
-    document.getElementById('dgPdf').onclick = function () { [].forEach.call(root.querySelectorAll('#dgResult details'), function (d) { d.open = true; }); document.title = '상속세 3분 진단 결과 — GH패밀리오피스센터'; window.print(); };
+    document.getElementById('dgPdf').onclick = function () { [].forEach.call(root.querySelectorAll('#dgResult details'), function (d) { d.open = true; }); document.title = '상속세 3분 진단 결과 — GH FAMILY OFFICE CENTER'; window.print(); };
     document.getElementById('dgRe').onclick = function () { LAST = null; S.i = 0; S.a = {}; S.raw = {}; render(); top(); };
     var f = document.getElementById('dgMailF'), m = document.getElementById('dgMsg');
     function say(t, ok) { m.textContent = t; m.style.display = 'block'; m.style.color = ok ? '#513528' : '#8A2E1E'; }
